@@ -1,0 +1,33 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://debug/s_region_debug_menu.gd" id="1_menu"]
+
+[sub_resource type="Theme" id="Theme_debug"]
+default_font_size = 24
+
+[node name="RegionDebugMenu" type="CanvasLayer"]
+layer = 100
+script = ExtResource("1_menu")
+
+[node name="Panel" type="PanelContainer" parent="."]
+offset_left = 16.0
+offset_top = 16.0
+theme = SubResource("Theme_debug")
+
+[node name="Margin" type="MarginContainer" parent="Panel"]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="Rows" type="VBoxContainer" parent="Panel/Margin"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Panel/Margin/Rows"]
+layout_mode = 2
+text = "Region (debug)"
+
+[node name="Buttons" type="VBoxContainer" parent="Panel/Margin/Rows"]
+unique_name_in_owner = true
+layout_mode = 2

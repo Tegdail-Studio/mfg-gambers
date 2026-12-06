@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://environments/regions/s_region_ground.gd" id="1_ground"]
+
+[node name="RegionGround" type="Sprite2D"]
+texture_filter = 1
+centered = false
+region_enabled = true
+script = ExtResource("1_ground")
+fill_down = true

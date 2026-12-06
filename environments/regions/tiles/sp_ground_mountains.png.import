@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dj4axmfte1vka"
-path="res://.godot/imported/IMG_0188.JPG-ed2e3fa2ec15538266ed71ea817cd252.ctex"
+uid="uid://b5ey5b5cy2tf7"
+path="res://.godot/imported/sp_ground_mountains.png-259aeb5670e4fb8f7581f44b31e72a13.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://IMG_0188.JPG"
-dest_files=["res://.godot/imported/IMG_0188.JPG-ed2e3fa2ec15538266ed71ea817cd252.ctex"]
+source_file="res://environments/regions/tiles/sp_ground_mountains.png"
+dest_files=["res://.godot/imported/sp_ground_mountains.png-259aeb5670e4fb8f7581f44b31e72a13.ctex"]
 
 [params]
 

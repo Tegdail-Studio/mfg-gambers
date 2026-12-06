@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="Region" format=3 uid="uid://ccfbymimmqy6w"]
+
+[ext_resource type="Script" uid="uid://d1c0u6unif528" path="res://environments/regions/s_region.gd" id="1_region"]
+[ext_resource type="Texture2D" uid="uid://ct6r7gjd7sfp7" path="res://environments/regions/tiles/sp_ground_desert.png" id="2_ground"]
+
+[resource]
+script = ExtResource("1_region")
+display_name = "Desert"
+ground_texture = ExtResource("2_ground")
