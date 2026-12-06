@@ -1,0 +1,114 @@
+[gd_scene format=4 uid="uid://d0dlyvtn2polg"]
+
+[ext_resource type="Texture2D" uid="uid://ci0sf1j8n77xl" path="res://Isometric_Interiors/Floors.png" id="1_wtcfe"]
+[ext_resource type="Texture2D" uid="uid://bx8kberbw3kh" path="res://Isometric_Interiors/Walls.png" id="2_0e48y"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_0e48y"]
+texture = ExtResource("1_wtcfe")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+0:0/0/texture_origin = Vector2i(0, -3)
+1:0/0 = 0
+1:0/0/texture_origin = Vector2i(0, -3)
+2:0/0 = 0
+2:0/0/texture_origin = Vector2i(0, -3)
+3:0/0 = 0
+3:0/0/texture_origin = Vector2i(0, -3)
+3:1/0 = 0
+3:1/0/texture_origin = Vector2i(0, -3)
+2:1/0 = 0
+2:1/0/texture_origin = Vector2i(0, -3)
+1:1/0 = 0
+1:1/0/texture_origin = Vector2i(0, -3)
+0:1/0 = 0
+0:1/0/texture_origin = Vector2i(0, -3)
+2:2/0 = 0
+2:2/0/texture_origin = Vector2i(0, -3)
+1:2/0 = 0
+1:2/0/texture_origin = Vector2i(0, -3)
+0:2/0 = 0
+0:2/0/texture_origin = Vector2i(0, -3)
+0:3/0 = 0
+0:3/0/texture_origin = Vector2i(0, -3)
+3:2/0 = 0
+3:2/0/texture_origin = Vector2i(0, -3)
+3:3/0 = 0
+3:3/0/texture_origin = Vector2i(0, -3)
+2:3/0 = 0
+2:3/0/texture_origin = Vector2i(0, -3)
+1:3/0 = 0
+1:3/0/texture_origin = Vector2i(0, -3)
+
+[sub_resource type="TileSet" id="TileSet_ufgnm"]
+tile_shape = 1
+tile_size = Vector2i(32, 16)
+sources/0 = SubResource("TileSetAtlasSource_0e48y")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_epypp"]
+texture = ExtResource("2_0e48y")
+texture_region_size = Vector2i(32, 64)
+0:0/0 = 0
+0:0/0/texture_origin = Vector2i(0, 32)
+1:0/0 = 0
+1:0/0/texture_origin = Vector2i(0, 32)
+1:1/0 = 0
+1:1/0/texture_origin = Vector2i(0, 32)
+2:1/0 = 0
+2:1/0/texture_origin = Vector2i(0, 32)
+2:2/0 = 0
+2:2/0/texture_origin = Vector2i(0, 32)
+3:2/0 = 0
+3:2/0/texture_origin = Vector2i(0, 32)
+4:3/0 = 0
+4:3/0/texture_origin = Vector2i(0, 32)
+5:3/0 = 0
+5:3/0/texture_origin = Vector2i(0, 32)
+5:2/0 = 0
+5:2/0/texture_origin = Vector2i(0, 32)
+5:1/0 = 0
+5:1/0/texture_origin = Vector2i(0, 32)
+5:0/0 = 0
+5:0/0/texture_origin = Vector2i(0, 32)
+4:0/0 = 0
+4:0/0/texture_origin = Vector2i(0, 32)
+3:0/0 = 0
+3:0/0/texture_origin = Vector2i(0, 32)
+4:1/0 = 0
+4:1/0/texture_origin = Vector2i(0, 32)
+3:1/0 = 0
+3:1/0/texture_origin = Vector2i(0, 32)
+2:0/0 = 0
+2:0/0/texture_origin = Vector2i(0, 32)
+4:2/0 = 0
+4:2/0/texture_origin = Vector2i(0, 32)
+3:3/0 = 0
+3:3/0/texture_origin = Vector2i(0, 32)
+2:3/0 = 0
+2:3/0/texture_origin = Vector2i(0, 32)
+1:3/0 = 0
+1:3/0/texture_origin = Vector2i(0, 32)
+0:3/0 = 0
+0:3/0/texture_origin = Vector2i(0, 32)
+0:2/0 = 0
+0:2/0/texture_origin = Vector2i(0, 32)
+1:2/0 = 0
+1:2/0/texture_origin = Vector2i(0, 32)
+0:1/0 = 0
+0:1/0/texture_origin = Vector2i(0, 32)
+
+[sub_resource type="TileSet" id="TileSet_m8ub5"]
+tile_shape = 1
+tile_size = Vector2i(32, 16)
+sources/1 = SubResource("TileSetAtlasSource_epypp")
+
+[node name="Node2D" type="Node2D" unique_id=1296966828]
+
+[node name="Floor" type="TileMapLayer" parent="." unique_id=1089377155]
+y_sort_enabled = true
+tile_map_data = PackedByteArray("AAAAAP//AAADAAIAAAAAAAAAAAADAAIAAAD/////AAADAAIAAAD//wAAAAADAAIAAAD+/wEAAAADAAIAAAD9/wEAAAAAAAEAAAD9/wAAAAAAAAEAAAD8/wEAAAAAAAEAAAD8/wAAAAAAAAEAAAD7////AAAAAAEAAAD8////AAAAAAEAAAD9//7/AAAAAAEAAAD9////AAAAAAEAAAD+//7/AAAAAAEAAAD///7/AAAAAAEAAAAAAP7/AAADAAIAAAD+////AAAAAAEAAAD+/wAAAAAAAAEAAAD+/wIAAAADAAIAAAD9/wIAAAADAAIAAAD//wIAAAADAAIAAAABAAAAAAADAAIAAAAAAAEAAAADAAIAAAAAAAIAAAADAAIAAAD//wMAAAADAAIAAAD+/wMAAAADAAIAAAD//wEAAAADAAIAAAD9/wMAAAADAAIAAAD8/wMAAAADAAIAAAD8/wQAAAADAAIAAAD7/wMAAAADAAIAAAD7/wIAAAADAAIAAAD7/wEAAAADAAIAAAD7/wAAAAADAAIAAAD8/wIAAAADAAIAAAA=")
+tile_set = SubResource("TileSet_ufgnm")
+
+[node name="Walls" type="TileMapLayer" parent="." unique_id=689490940]
+y_sort_enabled = true
+tile_map_data = PackedByteArray("AAD7/wAAAQAAAAEAAAD///7/AQACAAIAAAD+//7/AQACAAIAAAD9//7/AQACAAIAAAD8//7/AQACAAIAAAAAAP7/AQACAAIAAAABAP7/AQAAAAMAAAACAP7/AQAAAAMAAAADAP7/AQAAAAMAAAAEAP7/AQAAAAMAAAA=")
+tile_set = SubResource("TileSet_m8ub5")
