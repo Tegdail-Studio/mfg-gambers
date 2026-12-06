@@ -1,30 +1,27 @@
 [gd_scene format=3 uid="uid://1uqwkebfbb20"]
 
-[ext_resource type="Texture2D" uid="uid://dj4axmfte1vka" path="res://IMG_0188.JPG" id="1_3wj6n"]
-[ext_resource type="PackedScene" uid="uid://g2gyirr8khps" path="res://entities/player/scn_player.tscn" id="2_hty6d"]
-
-[sub_resource type="GDScript" id="GDScript_hhv7i"]
-script/source = "extends Button
-
-func _ready() -> void:
-	print(DataManager.data.test_var)
-	print(DataManager.data.other_var)
-
-func _pressed() -> void:
-	DataManager.data.test_var = Vector2(1245, 5421)
-	DataManager.data.other_var = \"penis\"
-	DataManager.save_game()
-"
+[ext_resource type="PackedScene" uid="uid://g2gyirr8khps" path="res://entities/player/scn_player.tscn" id="2_kjrt6"]
+[ext_resource type="PackedScene" path="res://environments/skyboxes/scn_skybox.tscn" id="3_sky"]
+[ext_resource type="PackedScene" path="res://environments/scn_tracks.tscn" id="4_tracks"]
+[ext_resource type="PackedScene" path="res://environments/regions/scn_region_ground.tscn" id="5_ground"]
+[ext_resource type="PackedScene" path="res://debug/scn_region_debug_menu.tscn" id="6_debug"]
+[ext_resource type="PackedScene" path="res://environments/weather/scn_weather_effects.tscn" id="7_weather"]
+[ext_resource type="PackedScene" path="res://debug/scn_weather_debug_menu.tscn" id="8_weather_debug"]
 
 [node name="TestScene" type="Node2D" unique_id=398952070]
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=63908655]
-texture = ExtResource("1_3wj6n")
+[node name="Skybox" parent="." unique_id=2042562102 instance=ExtResource("3_sky")]
 
-[node name="CharacterBody2D" parent="." unique_id=1005842835 instance=ExtResource("2_hty6d")]
+[node name="RegionGround" parent="." unique_id=505941279 instance=ExtResource("5_ground")]
+position = Vector2(0, 3)
 
-[node name="Button" type="Button" parent="." unique_id=812254158]
-offset_right = 8.0
-offset_bottom = 8.0
-text = "Save Game"
-script = SubResource("GDScript_hhv7i")
+[node name="Tracks" parent="." unique_id=208951331 instance=ExtResource("4_tracks")]
+position = Vector2(0, -18)
+
+[node name="CharacterBody2D" parent="." unique_id=1005842835 instance=ExtResource("2_kjrt6")]
+
+[node name="RegionDebugMenu" parent="." unique_id=1035204889 instance=ExtResource("6_debug")]
+
+[node name="WeatherEffects" parent="." instance=ExtResource("7_weather")]
+
+[node name="WeatherDebugMenu" parent="." instance=ExtResource("8_weather_debug")]

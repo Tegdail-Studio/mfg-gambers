@@ -18,6 +18,8 @@ config/icon="res://icon.svg"
 [autoload]
 
 DataManager="*uid://7pl0feai74s6"
+RegionManager="*res://environments/regions/s_region_manager.gd"
+WeatherManager="*res://environments/weather/s_weather_manager.gd"
 
 [display]
 
