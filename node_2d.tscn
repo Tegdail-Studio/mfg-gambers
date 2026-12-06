@@ -1,7 +1,9 @@
 [gd_scene format=4 uid="uid://d0dlyvtn2polg"]
 
+[ext_resource type="Script" uid="uid://koxr0vedfytv" path="res://node_2d.gd" id="1_epypp"]
 [ext_resource type="Texture2D" uid="uid://ci0sf1j8n77xl" path="res://Isometric_Interiors/Floors.png" id="1_wtcfe"]
 [ext_resource type="Texture2D" uid="uid://bx8kberbw3kh" path="res://Isometric_Interiors/Walls.png" id="2_0e48y"]
+[ext_resource type="Script" uid="uid://bgh0b5bdh5870" path="res://floor.gd" id="3_0hol4"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_0e48y"]
 texture = ExtResource("1_wtcfe")
@@ -102,11 +104,13 @@ tile_size = Vector2i(32, 16)
 sources/1 = SubResource("TileSetAtlasSource_epypp")
 
 [node name="Node2D" type="Node2D" unique_id=1296966828]
+script = ExtResource("1_epypp")
 
-[node name="Floor" type="TileMapLayer" parent="." unique_id=1089377155]
+[node name="Floor" type="TileMapLayer" parent="." unique_id=1089377155 groups=["Save"]]
 y_sort_enabled = true
 tile_map_data = PackedByteArray("AAAAAP//AAADAAIAAAAAAAAAAAADAAIAAAD/////AAADAAIAAAD//wAAAAADAAIAAAD+/wEAAAADAAIAAAD9/wEAAAAAAAEAAAD9/wAAAAAAAAEAAAD8/wEAAAAAAAEAAAD8/wAAAAAAAAEAAAD7////AAAAAAEAAAD8////AAAAAAEAAAD9//7/AAAAAAEAAAD9////AAAAAAEAAAD+//7/AAAAAAEAAAD///7/AAAAAAEAAAAAAP7/AAADAAIAAAD+////AAAAAAEAAAD+/wAAAAAAAAEAAAD+/wIAAAADAAIAAAD9/wIAAAADAAIAAAD//wIAAAADAAIAAAABAAAAAAADAAIAAAAAAAEAAAADAAIAAAAAAAIAAAADAAIAAAD//wMAAAADAAIAAAD+/wMAAAADAAIAAAD//wEAAAADAAIAAAD9/wMAAAADAAIAAAD8/wMAAAADAAIAAAD8/wQAAAADAAIAAAD7/wMAAAADAAIAAAD7/wIAAAADAAIAAAD7/wEAAAADAAIAAAD7/wAAAAADAAIAAAD8/wIAAAADAAIAAAA=")
 tile_set = SubResource("TileSet_ufgnm")
+script = ExtResource("3_0hol4")
 
 [node name="Walls" type="TileMapLayer" parent="." unique_id=689490940]
 y_sort_enabled = true
