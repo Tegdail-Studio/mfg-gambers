@@ -1,23 +1,36 @@
 extends CharacterBody2D
 
-@export var Lever: Panel
+@export var acceleration: float = 250.0
+@export var deceleration: float = 400.0
+@export var lever: Panel
 
-func _physics_process(_delta: float) -> void:
-	
+var _target_speed: float = 0.0
+
+@onready var _sprite: AnimatedSprite2D = $Sprite
+
+
+func _ready() -> void:
+	_sprite.play(&"drive")
+
+
+func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("ui_accept"):
-		velocity.x = 0
-		Lever.rotation_degrees = 135
+		_target_speed = 0.0
+		lever.rotation_degrees = 135.0
 
 	if Input.is_action_just_pressed("1"):
-		velocity.x = 100
-		Lever.rotation_degrees = 155
+		_target_speed = 100.0
+		lever.rotation_degrees = 155.0
 
 	if Input.is_action_just_pressed("2"):
-		velocity.x = 500
-		Lever.rotation_degrees = 180
+		_target_speed = 500.0
+		lever.rotation_degrees = 180.0
 
 	if Input.is_action_just_pressed("3"):
-		velocity.x = 1000
-		Lever.rotation_degrees = 200
+		_target_speed = 1000.0
+		lever.rotation_degrees = 200.0
+
+	var rate: float = acceleration if _target_speed > velocity.x else deceleration
+	velocity.x = move_toward(velocity.x, _target_speed, rate * delta)
 
 	move_and_slide()

@@ -1,0 +1,21 @@
+Style Guide
+
+All Projects
+Font - f
+Scene - scn
+Script - s
+Sound Effect Music - sfx
+Music - m
+Shader - shd
+
+2D Projects
+Sprite - sp
+Spritesheet - ss
+Tileset - ts
+
+3D Projects
+Animation - a
+Rig - r
+Texture - t
+Material - mat
+Mesh - ms
