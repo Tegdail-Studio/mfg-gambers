@@ -2,7 +2,19 @@
 
 [ext_resource type="Texture2D" uid="uid://dj4axmfte1vka" path="res://IMG_0188.JPG" id="1_3wj6n"]
 [ext_resource type="PackedScene" uid="uid://g2gyirr8khps" path="res://entities/player/scn_player.tscn" id="2_hty6d"]
-[ext_resource type="Script" uid="uid://rcr7bgkt0yqf" path="res://stages/DELEtE.gd" id="3_6e0ba"]
+
+[sub_resource type="GDScript" id="GDScript_hhv7i"]
+script/source = "extends Button
+
+func _ready() -> void:
+	print(DataManager.data.test_var)
+	print(DataManager.data.other_var)
+
+func _pressed() -> void:
+	DataManager.data.test_var = Vector2(1245, 5421)
+	DataManager.data.other_var = \"penis\"
+	DataManager.save_game()
+"
 
 [node name="TestScene" type="Node2D" unique_id=398952070]
 
@@ -15,4 +27,4 @@ texture = ExtResource("1_3wj6n")
 offset_right = 8.0
 offset_bottom = 8.0
 text = "Save Game"
-script = ExtResource("3_6e0ba")
+script = SubResource("GDScript_hhv7i")

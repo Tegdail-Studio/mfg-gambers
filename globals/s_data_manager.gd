@@ -3,22 +3,18 @@ extends Node
 var data := DataContainer.new()
 
 
-func _ready() -> void:
-	load_game()
-
 func save_game() -> void: ## Saves the game.
-	print(data_to_dict(data))
-	var file = FileAccess.open("user://save.penis", FileAccess.WRITE)
-	data.test_var = Vector2(12, 11)
-	file.store_var(data, true)
+	var file := FileAccess.open("user://save.penis", FileAccess.WRITE)
+	file.store_var(data_to_dict(data))
 	file.close()
 
 
 func load_game() -> void: ## Loads the game.
-	var file = FileAccess.open("user://save.penis", FileAccess.READ)
+	var file := FileAccess.open("user://save.penis", FileAccess.READ)
 	if file != null:
-		data = file.get_var(true)
+		data = data_from_dict(file.get_var())
 		file.close()
+
 
 func data_to_dict(data_container: DataContainer) -> Dictionary:
 	var data_property_list: Array = data_container.get_property_list()
@@ -32,3 +28,12 @@ func data_to_dict(data_container: DataContainer) -> Dictionary:
 		data_dictionary[current_property["name"]] = data.get(current_property["name"])
 	
 	return data_dictionary
+
+
+func data_from_dict(data_dictionary: Dictionary) -> DataContainer:
+	var parsed_data := DataContainer.new()
+	
+	for current_data in data_dictionary:
+		parsed_data.set(current_data, data_dictionary[current_data])
+	
+	return parsed_data
