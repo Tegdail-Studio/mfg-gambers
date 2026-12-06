@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://1uqwkebfbb20"]
+
+[ext_resource type="Texture2D" uid="uid://dj4axmfte1vka" path="res://IMG_0188.JPG" id="1_3wj6n"]
+[ext_resource type="PackedScene" uid="uid://g2gyirr8khps" path="res://entities/player/scn_player.tscn" id="2_hty6d"]
+[ext_resource type="Script" uid="uid://rcr7bgkt0yqf" path="res://stages/DELEtE.gd" id="3_6e0ba"]
+
+[node name="TestScene" type="Node2D" unique_id=398952070]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=63908655]
+texture = ExtResource("1_3wj6n")
+
+[node name="CharacterBody2D" parent="." unique_id=1005842835 instance=ExtResource("2_hty6d")]
+
+[node name="Button" type="Button" parent="." unique_id=812254158]
+offset_right = 8.0
+offset_bottom = 8.0
+text = "Save Game"
+script = ExtResource("3_6e0ba")
