@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://g2gyirr8khps"]
+
+[ext_resource type="Script" uid="uid://bfo4mcuqiivyr" path="res://entities/player/s_player.gd" id="1_l8ikm"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_j2qj2"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_k0njw"]
+size = Vector2(20, 10)
+
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=1005842835 node_paths=PackedStringArray("Lever")]
+script = ExtResource("1_l8ikm")
+Lever = NodePath("Panel")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="." unique_id=1859639644]
+position = Vector2(0, -5)
+scale = Vector2(20, 10)
+mesh = SubResource("QuadMesh_j2qj2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1256714193]
+position = Vector2(0, -5)
+shape = SubResource("RectangleShape2D_k0njw")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=239261379]
+position = Vector2(0, -5)
+zoom = Vector2(15, 15)
+
+[node name="Panel" type="Panel" parent="." unique_id=1329041649]
+offset_left = 64.0
+offset_right = 103.0
+offset_bottom = 5.0
+rotation = 2.3561945
