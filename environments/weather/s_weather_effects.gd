@@ -1,6 +1,6 @@
 extends Node
 
-var _effect: Node
+var effect: Node
 
 
 func _ready() -> void:
@@ -9,9 +9,9 @@ func _ready() -> void:
 
 
 func _on_weather_changed(weather: Weather) -> void:
-	if _effect:
-		_effect.queue_free()
-		_effect = null
+	if effect:
+		effect.queue_free()
+		effect = null
 	if weather.effect_scene:
-		_effect = weather.effect_scene.instantiate()
-		add_child(_effect)
+		effect = weather.effect_scene.instantiate()
+		add_child(effect)

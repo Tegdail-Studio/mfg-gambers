@@ -9,6 +9,7 @@ var weathers: Array[Weather] = [
 	preload("res://environments/weather/weather_sandstorm.tres"),
 	preload("res://environments/weather/weather_hail.tres"),
 ]
+# The following is placeholder code
 var current_weather: Weather = weathers[0]
 
 

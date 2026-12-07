@@ -1,6 +1,6 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://cesln1nol2tc"]
 
-[ext_resource type="Script" path="res://environments/weather/s_weather_effects.gd" id="1_effects"]
+[ext_resource type="Script" uid="uid://cym4p84ewaakv" path="res://environments/weather/s_weather_effects.gd" id="1_effects"]
 
-[node name="WeatherEffects" type="Node"]
+[node name="WeatherEffects" type="Node" unique_id=393664452]
 script = ExtResource("1_effects")
