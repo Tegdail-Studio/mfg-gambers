@@ -1,10 +1,18 @@
 extends Node
+## Manages saving.
+##
+## Nodes' [method save] function will be called when the game is saved if they are in the save group.
 
 var data := DataContainer.new()
 
 
 func save_game() -> void: ## Saves the game.
 	var file := FileAccess.open("user://save.penis", FileAccess.WRITE)
+	for node in get_tree().get_nodes_in_group("save"):
+		if node.has_method("save"):
+			node.call("save")
+		else:
+			push_warning("%s has no save function but is in the save group." % node.name)
 	file.store_var(data_to_dict(data))
 	file.close()
 

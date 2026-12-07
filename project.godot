@@ -28,6 +28,10 @@ window/size/viewport_height=1080
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
+[global_group]
+
+save="These node's [method save] functions will be called when [method DataManager.save_game] is called."
+
 [input]
 
 1={
