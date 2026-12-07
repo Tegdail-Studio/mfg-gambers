@@ -125,11 +125,22 @@ func _stand() -> void:
 
 
 func _finish(result: Result, message: String) -> void:
-	_result_label.text = message
+	_result_label.text = message + _apply_stakes(result)
 	_update_labels()
 	_busy = false
 	_set_buttons(true, false, false, true)
 	round_finished.emit(result)
+
+
+func _apply_stakes(result: Result) -> String:
+	match result:
+		Result.WIN:
+			return "\nGained %s." % PowerupManager.grant_powerup()
+		Result.LOSE:
+			if PowerupManager.powerups.is_empty():
+				return "\nNo powerups to lose. Cursed with %s." % PowerupManager.grant_debuff()
+			return "\nLost %s." % PowerupManager.lose_random_powerup()
+	return ""
 
 
 func _build_deck() -> void:
@@ -214,12 +225,12 @@ func _make_card_view(card: int, face_up: bool) -> Control:
 	return view
 
 
-## Rank index: 0 = Ace, 1..9 = 2..10, 10 = Jack, 11 = Queen, 12 = King.
+# Rank index: 0 = Ace, 1..9 = 2..10, 10 = Jack, 11 = Queen, 12 = King.
 func _rank(card: int) -> int:
 	return card % 13
 
 
-## Suit index: 0 = diamonds, 1 = clubs, 2 = hearts, 3 = spades.
+# Suit index: 0 = diamonds, 1 = clubs, 2 = hearts, 3 = spades.
 @warning_ignore("integer_division")
 func _suit(card: int) -> int:
 	return card / 13
