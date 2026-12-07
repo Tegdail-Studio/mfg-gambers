@@ -1,0 +1,121 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://entities/gambling/s_blackjack.gd" id="1_blackjack"]
+
+[sub_resource type="Theme" id="Theme_table"]
+default_font_size = 32
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_felt"]
+bg_color = Color(0.08, 0.36, 0.18, 1)
+border_width_left = 8
+border_width_top = 8
+border_width_right = 8
+border_width_bottom = 8
+border_color = Color(0.36, 0.22, 0.1, 1)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+
+[node name="Blackjack" type="CanvasLayer"]
+process_mode = 3
+layer = 50
+script = ExtResource("1_blackjack")
+
+[node name="Dim" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="Center" type="CenterContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_table")
+
+[node name="Table" type="PanelContainer" parent="Center"]
+custom_minimum_size = Vector2(1100, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_felt")
+
+[node name="Margin" type="MarginContainer" parent="Center/Table"]
+layout_mode = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 32
+
+[node name="Rows" type="VBoxContainer" parent="Center/Table/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Title" type="Label" parent="Center/Table/Margin/Rows"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "Blackjack"
+horizontal_alignment = 1
+
+[node name="DealerLabel" type="Label" parent="Center/Table/Margin/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Dealer"
+
+[node name="DealerHand" type="HBoxContainer" parent="Center/Table/Margin/Rows"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 180)
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="PlayerLabel" type="Label" parent="Center/Table/Margin/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "You"
+
+[node name="PlayerHand" type="HBoxContainer" parent="Center/Table/Margin/Rows"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 180)
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="ResultLabel" type="Label" parent="Center/Table/Margin/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+horizontal_alignment = 1
+
+[node name="Buttons" type="HBoxContainer" parent="Center/Table/Margin/Rows"]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="DealButton" type="Button" parent="Center/Table/Margin/Rows/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(180, 0)
+layout_mode = 2
+focus_mode = 0
+text = "Deal"
+
+[node name="HitButton" type="Button" parent="Center/Table/Margin/Rows/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(180, 0)
+layout_mode = 2
+focus_mode = 0
+text = "Hit"
+
+[node name="StandButton" type="Button" parent="Center/Table/Margin/Rows/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(180, 0)
+layout_mode = 2
+focus_mode = 0
+text = "Stand"
+
+[node name="LeaveButton" type="Button" parent="Center/Table/Margin/Rows/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(180, 0)
+layout_mode = 2
+focus_mode = 0
+text = "Leave"

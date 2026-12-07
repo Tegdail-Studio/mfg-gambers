@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" path="res://debug/scn_region_debug_menu.tscn" id="6_debug"]
 [ext_resource type="PackedScene" path="res://environments/weather/scn_weather_effects.tscn" id="7_weather"]
 [ext_resource type="PackedScene" path="res://debug/scn_weather_debug_menu.tscn" id="8_weather_debug"]
+[ext_resource type="PackedScene" path="res://entities/gambling/scn_blackjack.tscn" id="9_blackjack"]
 
 [node name="TestScene" type="Node2D" unique_id=398952070]
 
@@ -25,3 +26,5 @@ position = Vector2(0, -18)
 [node name="WeatherEffects" parent="." unique_id=1445700348 instance=ExtResource("7_weather")]
 
 [node name="WeatherDebugMenu" parent="." unique_id=1524917419 instance=ExtResource("8_weather_debug")]
+
+[node name="Blackjack" parent="." unique_id=1869976515 instance=ExtResource("9_blackjack")]
