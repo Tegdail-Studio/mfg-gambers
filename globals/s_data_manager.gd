@@ -16,7 +16,7 @@ func load_game() -> void: ## Loads the game.
 		file.close()
 
 
-func data_to_dict(data_container: DataContainer) -> Dictionary:
+func data_to_dict(data_container: DataContainer) -> Dictionary: ## Encodes a compatible [DataContainer] returning a [Dictionary].
 	var data_property_list: Array = data_container.get_property_list()
 	# The first 3 elements are godot shit we don't need to save
 	for i in 3:
@@ -30,7 +30,7 @@ func data_to_dict(data_container: DataContainer) -> Dictionary:
 	return data_dictionary
 
 
-func data_from_dict(data_dictionary: Dictionary) -> DataContainer:
+func data_from_dict(data_dictionary: Dictionary) -> DataContainer: ## Decodes a compatible [Dictionary] returning a [DataContainer].
 	var parsed_data := DataContainer.new()
 	
 	for current_data in data_dictionary:

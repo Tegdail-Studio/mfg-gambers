@@ -22,6 +22,6 @@ position = Vector2(0, -18)
 
 [node name="RegionDebugMenu" parent="." unique_id=1035204889 instance=ExtResource("6_debug")]
 
-[node name="WeatherEffects" parent="." instance=ExtResource("7_weather")]
+[node name="WeatherEffects" parent="." unique_id=1445700348 instance=ExtResource("7_weather")]
 
-[node name="WeatherDebugMenu" parent="." instance=ExtResource("8_weather_debug")]
+[node name="WeatherDebugMenu" parent="." unique_id=1524917419 instance=ExtResource("8_weather_debug")]
