@@ -26,7 +26,7 @@ const COOLED_DOWN_HEAT: float = 85.0
 @export var gravity_accel: float = 1500.0
 @export var hill_length: float = 1600.0
 @export var grade_blend_speed: float = 0.02
-@export var tilt_scale: float = 1.0
+@export var tilt_scale: float = 4.0
 
 @export_group("Heat")
 @export var max_heat_input: float = 14.0
@@ -51,11 +51,12 @@ var _neutral_weather := Weather.new()
 
 @onready var _sprite: AnimatedSprite2D = $Sprite
 @onready var _brake_sparks: CPUParticles2D = $BrakeSparks
+@onready var _camera: Camera2D = $Camera2D
 
 
 func _ready() -> void:
 	_sprite.play(&"drive")
-	_grade_amplitude = _region().grade_amplitude
+	_grade_amplitude = RegionManager.current_region.grade_amplitude
 
 
 func _physics_process(delta: float) -> void:
@@ -64,7 +65,7 @@ func _physics_process(delta: float) -> void:
 	_update_speed(delta)
 	_update_heat(delta)
 	move_and_slide()
-	_sprite.rotation = -atan(grade) * tilt_scale
+	_camera.rotation = atan(grade) * tilt_scale
 	_sprite.speed_scale = clampf(velocity.x / 400.0, 0.0, 3.0)
 	_update_brake_sparks()
 
@@ -89,7 +90,7 @@ func _update_brake_sparks() -> void:
 
 
 func _update_grade(delta: float) -> void:
-	var target_amplitude: float = _region().grade_amplitude
+	var target_amplitude: float = RegionManager.current_region.grade_amplitude
 	_grade_amplitude = move_toward(_grade_amplitude, target_amplitude, grade_blend_speed * delta)
 	grade = grade_at(global_position.x)
 
