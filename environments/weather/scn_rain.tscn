@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://c5x3e41g1a0uk"]
 
+[ext_resource type="Script" uid="uid://crhch65hggg8c" path="res://environments/weather/s_end_particles.gd" id="1_po5ka"]
+
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_8g542"]
 blend_mode = 1
 
@@ -12,13 +14,6 @@ width = 4
 height = 14
 fill_to = Vector2(0, 1)
 
-[sub_resource type="Gradient" id="Gradient_xailr"]
-colors = PackedColorArray(1, 1, 1, 0.078431375, 1, 1, 1, 1)
-
-[sub_resource type="Gradient" id="Gradient_alpha"]
-offsets = PackedFloat32Array(0, 0.32926828, 0.73170733, 1)
-colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 0.3, 1, 1, 1, 0.3, 1, 1, 1, 0)
-
 [sub_resource type="Curve" id="Curve_scale_x"]
 _limits = [0.0, 3.0, 0.0, 1.0]
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
@@ -29,19 +24,33 @@ _limits = [0.0, 3.0, 0.0, 1.0]
 _data = [Vector2(0, 1), 0.0, 1.9488, 0, 1, Vector2(0.93, 2.8125), 1.9488, 0.0, 1, 0, Vector2(1, 2.8125), 0.0, 0.0, 0, 0]
 point_count = 3
 
-[node name="Rain" type="CanvasLayer" unique_id=225303434]
+[sub_resource type="Gradient" id="Gradient_alpha"]
+offsets = PackedFloat32Array(0, 0.32926828, 0.73170733, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 0.3, 1, 1, 1, 0.3, 1, 1, 1, 0)
+
+[sub_resource type="Gradient" id="Gradient_xailr"]
+colors = PackedColorArray(1, 1, 1, 0.078431375, 1, 1, 1, 1)
+
+[node name="Rain" type="CanvasLayer" unique_id=225303434 node_paths=PackedStringArray("particle_emitter")]
 layer = 5
+script = ExtResource("1_po5ka")
+particle_emitter = NodePath("CPUParticles2D")
 
 [node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=2012603000]
 material = SubResource("CanvasItemMaterial_8g542")
 position = Vector2(1260, -60)
 amount = 1500
 texture = SubResource("GradientTexture2D_drop")
-preprocess = 1.0
+lifetime = 1.75
 emission_shape = 3
 emission_rect_extents = Vector2(1300, 1)
 particle_flag_align_y = true
-gravity = Vector2(-1200, 3000)
+direction = Vector2(-0.51, 1)
+spread = 0.5
+gravity = Vector2(0, 0)
+initial_velocity_min = 600.0
+initial_velocity_max = 800.0
+linear_accel_max = 61.39
 scale_amount_min = 0.5
 split_scale = true
 scale_curve_x = SubResource("Curve_scale_x")
