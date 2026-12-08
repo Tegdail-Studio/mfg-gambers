@@ -15,10 +15,10 @@ fill_to = Vector2(0, 1)
 [sub_resource type="Gradient" id="Gradient_xailr"]
 colors = PackedColorArray(1, 1, 1, 0.078431375, 1, 1, 1, 1)
 
-[node name="Snow" type="CanvasLayer" unique_id=225303434]
+[node name="Snowing" type="CanvasLayer" unique_id=225303434]
 layer = 5
 
-[node name="GPUParticles2D" type="CPUParticles2D" parent="." unique_id=472220767]
+[node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=472220767]
 material = SubResource("CanvasItemMaterial_8g542")
 position = Vector2(1094, -195)
 amount = 1500
