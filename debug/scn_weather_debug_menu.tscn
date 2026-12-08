@@ -1,15 +1,15 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://bxvanv10c8af4"]
 
-[ext_resource type="Script" path="res://debug/s_weather_debug_menu.gd" id="1_menu"]
+[ext_resource type="Script" uid="uid://urknu2wnmp2w" path="res://debug/s_weather_debug_menu.gd" id="1_menu"]
 
 [sub_resource type="Theme" id="Theme_debug"]
 default_font_size = 24
 
-[node name="WeatherDebugMenu" type="CanvasLayer"]
+[node name="WeatherDebugMenu" type="CanvasLayer" unique_id=289668073]
 layer = 100
 script = ExtResource("1_menu")
 
-[node name="Panel" type="PanelContainer" parent="."]
+[node name="Panel" type="PanelContainer" parent="." unique_id=469680029]
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
@@ -19,20 +19,20 @@ offset_right = -16.0
 grow_horizontal = 0
 theme = SubResource("Theme_debug")
 
-[node name="Margin" type="MarginContainer" parent="Panel"]
+[node name="Margin" type="MarginContainer" parent="Panel" unique_id=1765078046]
 layout_mode = 2
 theme_override_constants/margin_left = 12
 theme_override_constants/margin_top = 12
 theme_override_constants/margin_right = 12
 theme_override_constants/margin_bottom = 12
 
-[node name="Rows" type="VBoxContainer" parent="Panel/Margin"]
+[node name="Rows" type="VBoxContainer" parent="Panel/Margin" unique_id=1383534182]
 layout_mode = 2
 
-[node name="Title" type="Label" parent="Panel/Margin/Rows"]
+[node name="Title" type="Label" parent="Panel/Margin/Rows" unique_id=114004577]
 layout_mode = 2
 text = "Weather (debug)"
 
-[node name="Buttons" type="VBoxContainer" parent="Panel/Margin/Rows"]
+[node name="Buttons" type="VBoxContainer" parent="Panel/Margin/Rows" unique_id=2101317799]
 unique_name_in_owner = true
 layout_mode = 2
