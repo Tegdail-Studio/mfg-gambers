@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://bn0jqlwjh1c1j"]
+
+[ext_resource type="Script" uid="uid://crhch65hggg8c" path="res://environments/weather/s_end_particles.gd" id="1_p53yy"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_8g542"]
+blend_mode = 1
+
+[sub_resource type="Gradient" id="Gradient_drop"]
+colors = PackedColorArray(1, 1, 1, 0.5176471, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_drop"]
+gradient = SubResource("Gradient_drop")
+width = 4
+height = 6
+fill_to = Vector2(0, 1)
+
+[sub_resource type="Gradient" id="Gradient_xailr"]
+colors = PackedColorArray(1, 1, 1, 0.078431375, 1, 1, 1, 1)
+
+[node name="Snow" type="CanvasLayer" unique_id=225303434 node_paths=PackedStringArray("particle_emitter")]
+layer = 5
+script = ExtResource("1_p53yy")
+particle_emitter = NodePath("CPUParticles2D")
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=472220767]
+material = SubResource("CanvasItemMaterial_8g542")
+position = Vector2(1094, -195)
+amount = 1500
+texture = SubResource("GradientTexture2D_drop")
+lifetime = 2.0
+preprocess = 1.0
+fixed_fps = 30
+draw_order = 1
+emission_shape = 3
+emission_rect_extents = Vector2(1300, 10)
+particle_flag_align_y = true
+gravity = Vector2(-1200, 3000)
+initial_velocity_min = 59.41
+initial_velocity_max = 158.42
+scale_amount_min = 0.5
+color_initial_ramp = SubResource("Gradient_xailr")

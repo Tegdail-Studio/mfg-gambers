@@ -1,0 +1,33 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://entities/powerups/s_powerup_display.gd" id="1_display"]
+
+[sub_resource type="Theme" id="Theme_status"]
+default_font_size = 24
+
+[node name="PowerupDisplay" type="CanvasLayer"]
+process_mode = 3
+layer = 60
+script = ExtResource("1_display")
+
+[node name="Panel" type="PanelContainer" parent="."]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -500.0
+offset_top = 16.0
+offset_right = 500.0
+grow_horizontal = 2
+theme = SubResource("Theme_status")
+
+[node name="Margin" type="MarginContainer" parent="Panel"]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 8
+
+[node name="StatusLabel" type="Label" parent="Panel/Margin"]
+unique_name_in_owner = true
+layout_mode = 2
+autowrap_mode = 3
