@@ -28,7 +28,6 @@ position = Vector2(1094, -195)
 amount = 1500
 texture = SubResource("GradientTexture2D_drop")
 lifetime = 2.0
-preprocess = 1.0
 fixed_fps = 30
 draw_order = 1
 emission_shape = 3

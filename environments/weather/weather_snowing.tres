@@ -1,9 +1,0 @@
-[gd_resource type="Resource" script_class="Weather" format=3]
-
-[ext_resource type="Script" path="res://environments/weather/s_weather.gd" id="1_weather"]
-[ext_resource type="PackedScene" uid="uid://bn0jqlwjh1c1j" path="res://environments/weather/scn_snowing.tscn" id="2_effect"]
-
-[resource]
-script = ExtResource("1_weather")
-display_name = "Snowing"
-effect_scene = ExtResource("2_effect")

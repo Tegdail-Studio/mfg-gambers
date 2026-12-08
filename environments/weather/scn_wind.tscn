@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://cp1go8ubhttw5"]
+
+[ext_resource type="Shader" uid="uid://cbtdeuy3s0ri4" path="res://environments/weather/shd_wind.gdshader" id="1_wind"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wind"]
+shader = ExtResource("1_wind")
+shader_parameter/strength = 0.018
+shader_parameter/scale = 6.0
+shader_parameter/flow = Vector2(-1.5, 0)
+shader_parameter/gust_rate = 0.4
+
+[node name="Windy" type="CanvasLayer" unique_id=1773528359]
+layer = 5
+
+[node name="Wind" type="ColorRect" parent="." unique_id=1372217262]
+material = SubResource("ShaderMaterial_wind")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
