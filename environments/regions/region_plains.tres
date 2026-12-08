@@ -7,3 +7,5 @@
 script = ExtResource("1_region")
 display_name = "Plains"
 ground_texture = ExtResource("2_ground")
+grade_amplitude = 0.01
+cooling_multiplier = 1.0

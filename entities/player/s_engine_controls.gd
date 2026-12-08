@@ -1,0 +1,81 @@
+extends CanvasLayer
+
+const SPEED_TO_KMH: float = 0.12
+const GRADE_LOOKAHEAD: float = 2500.0
+const FLAT_GRADE: float = 0.005
+const HOT_HEAT: float = 75.0
+const COOL_COLOR := Color(0.3, 0.75, 0.35)
+const WARM_COLOR := Color(0.95, 0.75, 0.2)
+const HOT_COLOR := Color(0.95, 0.2, 0.15)
+
+@export var train: Train
+
+var _heat_fill := StyleBoxFlat.new()
+var _throttle_fill := StyleBoxFlat.new()
+var _flash_time: float = 0.0
+
+@onready var _throttle_slider: VSlider = %ThrottleSlider
+@onready var _throttle_label: Label = %ThrottleLabel
+@onready var _heat_bar: ProgressBar = %HeatBar
+@onready var _output_label: Label = %OutputLabel
+@onready var _speed_label: Label = %SpeedLabel
+@onready var _grade_label: Label = %GradeLabel
+@onready var _ahead_label: Label = %AheadLabel
+@onready var _conditions_label: Label = %ConditionsLabel
+@onready var _warning_label: Label = %WarningLabel
+@onready var _brake_button: Button = %BrakeButton
+
+
+func _ready() -> void:
+	_throttle_slider.max_value = Train.MAX_THROTTLE
+	_throttle_slider.value = train.throttle
+	_throttle_slider.value_changed.connect(train.set_throttle)
+	_throttle_slider.add_theme_stylebox_override(&"grabber_area", _throttle_fill)
+	_throttle_slider.add_theme_stylebox_override(&"grabber_area_highlight", _throttle_fill)
+	_heat_bar.add_theme_stylebox_override(&"fill", _heat_fill)
+	_brake_button.button_down.connect(train.set_braking.bind(true))
+	_brake_button.button_up.connect(train.set_braking.bind(false))
+
+
+func _process(delta: float) -> void:
+	_flash_time += delta
+	_throttle_label.text = "%.1f" % train.throttle
+	_throttle_fill.bg_color = _heat_color(train.throttle / Train.MAX_THROTTLE)
+	_output_label.text = "Engine %.1f / %d" % [train.engine_output, Train.MAX_THROTTLE]
+	_speed_label.text = "%d km/h" % roundi(train.velocity.x * SPEED_TO_KMH)
+	_heat_bar.value = train.heat
+	_heat_fill.bg_color = _heat_color(train.heat / Train.MAX_HEAT)
+	_grade_label.text = "Track: %s" % _describe_grade(train.grade)
+	var ahead_grade: float = train.grade_at(train.global_position.x + GRADE_LOOKAHEAD)
+	_ahead_label.text = "Ahead: %s" % _describe_grade(ahead_grade)
+	_conditions_label.text = "%s, %s" % [
+		RegionManager.current_region.display_name,
+		WeatherManager.current_weather.display_name,
+	]
+	_update_warning()
+
+
+func _update_warning() -> void:
+	var warnings: PackedStringArray = []
+	if train.is_overheated:
+		warnings.append("OVERHEATING!")
+	elif train.heat >= HOT_HEAT:
+		warnings.append("ENGINE HOT")
+	if train.wheel_slipping:
+		warnings.append("WHEEL SLIP")
+	_warning_label.text = "\n".join(warnings)
+	var flash: float = 0.5 + 0.5 * sin(_flash_time * 12.0)
+	_warning_label.modulate.a = flash if train.is_overheated else 1.0
+
+
+func _heat_color(ratio: float) -> Color:
+	if ratio < 0.5:
+		return COOL_COLOR.lerp(WARM_COLOR, ratio * 2.0)
+	return WARM_COLOR.lerp(HOT_COLOR, (ratio - 0.5) * 2.0)
+
+
+func _describe_grade(grade: float) -> String:
+	if absf(grade) < FLAT_GRADE:
+		return "Flat"
+	var direction: String = "Uphill" if grade > 0.0 else "Downhill"
+	return "%s %.1f%%" % [direction, absf(grade) * 100.0]

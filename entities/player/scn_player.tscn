@@ -74,18 +74,42 @@ animations = [{
 "speed": 10.0
 }]
 
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_sparks"]
+blend_mode = 1
+
+[sub_resource type="Gradient" id="Gradient_sparks"]
+offsets = PackedFloat32Array(0, 0.35, 1)
+colors = PackedColorArray(1, 0.97, 0.75, 1, 1, 0.65, 0.15, 1, 0.9, 0.2, 0.05, 0)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_k0njw"]
 size = Vector2(68, 19)
 
-[node name="CharacterBody2D" type="CharacterBody2D" unique_id=1005842835 node_paths=PackedStringArray("lever")]
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=1005842835]
 script = ExtResource("1_l8ikm")
-lever = NodePath("Panel")
 
 [node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=2136149974]
 texture_filter = 1
 position = Vector2(0, -15)
 sprite_frames = SubResource("SpriteFrames_train")
 animation = &"drive"
+
+[node name="BrakeSparks" type="CPUParticles2D" parent="." unique_id=1199133670]
+material = SubResource("CanvasItemMaterial_sparks")
+position = Vector2(-2, 0)
+emitting = false
+amount = 60
+lifetime = 0.28
+local_coords = true
+emission_shape = 3
+emission_rect_extents = Vector2(26.115, 0.25)
+direction = Vector2(-1, -0.35)
+spread = 22.0
+gravity = Vector2(0, 220)
+initial_velocity_min = 40.0
+initial_velocity_max = 90.0
+damping_min = 20.0
+damping_max = 60.0
+color_ramp = SubResource("Gradient_sparks")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1256714193]
 position = Vector2(-1, -9.5)
@@ -94,11 +118,3 @@ shape = SubResource("RectangleShape2D_k0njw")
 [node name="Camera2D" type="Camera2D" parent="." unique_id=239261379]
 position = Vector2(0, -19)
 zoom = Vector2(15, 15)
-
-[node name="Panel" type="Panel" parent="." unique_id=1329041649]
-texture_filter = 1
-offset_left = 64.0
-offset_top = -14.0
-offset_right = 103.0
-offset_bottom = -9.0
-rotation = 2.3561945
