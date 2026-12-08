@@ -1,0 +1,78 @@
+[gd_scene format=3 uid="uid://b840lt5020m4y"]
+
+[ext_resource type="Script" uid="uid://s82172fsi1cb" path="res://menus/s_menu_manager.gd" id="1_rae2m"]
+[ext_resource type="Script" uid="uid://2rj56nm8trai" path="res://menus/s_menu_page.gd" id="2_tshf6"]
+[ext_resource type="Script" uid="uid://dx25s8du5ret4" path="res://menus/s_quit_button.gd" id="3_3x8gy"]
+[ext_resource type="Script" uid="uid://55reo85wma1l" path="res://menus/s_switch_page_button.gd" id="4_f8tm6"]
+
+[node name="MainMenu" type="CanvasLayer" unique_id=2100419421]
+script = ExtResource("1_rae2m")
+metadata/_custom_type_script = "uid://s82172fsi1cb"
+
+[node name="PrimaryMenu" type="Control" parent="." unique_id=2016238186]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("2_tshf6")
+metadata/_custom_type_script = "uid://2rj56nm8trai"
+
+[node name="Buttons" type="VBoxContainer" parent="PrimaryMenu" unique_id=1940098828]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 919.0
+offset_top = 498.5
+offset_right = 961.0
+offset_bottom = 541.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="SettingsButton" type="Button" parent="PrimaryMenu/Buttons" unique_id=81097147 node_paths=PackedStringArray("next_page")]
+layout_mode = 2
+text = "Settings"
+script = ExtResource("4_f8tm6")
+next_page = NodePath("../../../MenuPage")
+
+[node name="QuitButton" type="Button" parent="PrimaryMenu/Buttons" unique_id=1488179061]
+layout_mode = 2
+text = "Quit"
+script = ExtResource("3_3x8gy")
+
+[node name="MenuPage" type="Control" parent="." unique_id=928396878]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_tshf6")
+metadata/_custom_type_script = "uid://2rj56nm8trai"
+
+[node name="ColorRect" type="ColorRect" parent="MenuPage" unique_id=819352516]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.17105457, 0.17105457, 0.17105457, 1)
+
+[node name="Label" type="Label" parent="MenuPage" unique_id=692247805]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -15.0
+offset_top = -11.5
+offset_right = 15.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "WIP"

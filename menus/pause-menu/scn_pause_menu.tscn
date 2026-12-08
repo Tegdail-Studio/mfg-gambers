@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://cbkr20ht15v0l"]
+
+[ext_resource type="Script" uid="uid://bfbtq4nrelvvu" path="res://menus/pause-menu/s_pause_menu.gd" id="1_w50vx"]
+[ext_resource type="Script" uid="uid://2rj56nm8trai" path="res://menus/s_menu_page.gd" id="2_wv0xb"]
+[ext_resource type="Script" uid="uid://cjlocuuqk0i4n" path="res://menus/pause-menu/s_main_menu_button.gd" id="3_w50vx"]
+[ext_resource type="PackedScene" uid="uid://b840lt5020m4y" path="res://menus/main-menu/scn_main_menu.tscn" id="4_wv0xb"]
+[ext_resource type="Script" uid="uid://dx25s8du5ret4" path="res://menus/s_quit_button.gd" id="5_w50vx"]
+
+[node name="PauseMenu" type="CanvasLayer" unique_id=1244448351]
+process_mode = 3
+layer = 2147483647
+script = ExtResource("1_w50vx")
+metadata/_custom_type_script = "uid://s82172fsi1cb"
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1577407321]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.14509805, 0.14509805, 0.14509805, 0.49803922)
+
+[node name="PrimaryPage" type="Control" parent="." unique_id=1574236519]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 9.0
+offset_top = -2.0
+offset_right = 9.0
+offset_bottom = -2.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_wv0xb")
+metadata/_custom_type_script = "uid://2rj56nm8trai"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PrimaryPage" unique_id=577018388]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -48.0
+offset_top = -33.0
+offset_right = 48.0
+offset_bottom = 33.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MainMenuButton" type="Button" parent="PrimaryPage/VBoxContainer" unique_id=1537230250]
+layout_mode = 2
+text = "Main Menu"
+script = ExtResource("3_w50vx")
+main_menu = ExtResource("4_wv0xb")
+
+[node name="QuitButton" type="Button" parent="PrimaryPage/VBoxContainer" unique_id=1636259659]
+layout_mode = 2
+text = "Quit"
+script = ExtResource("5_w50vx")
