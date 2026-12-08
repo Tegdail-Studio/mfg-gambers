@@ -1,0 +1,147 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://entities/player/s_engine_controls.gd" id="1_controls"]
+
+[sub_resource type="Theme" id="Theme_controls"]
+default_font_size = 24
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_heat_bg"]
+bg_color = Color(0.12, 0.12, 0.14, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_throttle_track"]
+content_margin_left = 24.0
+content_margin_right = 24.0
+bg_color = Color(0.12, 0.12, 0.14, 1)
+
+[sub_resource type="Gradient" id="Gradient_grabber"]
+colors = PackedColorArray(0.85, 0.85, 0.88, 1, 0.85, 0.85, 0.88, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_grabber"]
+gradient = SubResource("Gradient_grabber")
+width = 72
+height = 24
+
+[sub_resource type="Gradient" id="Gradient_grabber_hover"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_grabber_hover"]
+gradient = SubResource("Gradient_grabber_hover")
+width = 72
+height = 24
+
+[node name="EngineControls" type="CanvasLayer"]
+layer = 40
+script = ExtResource("1_controls")
+
+[node name="Panel" type="PanelContainer" parent="."]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = -16.0
+offset_bottom = -16.0
+grow_vertical = 0
+theme = SubResource("Theme_controls")
+
+[node name="Margin" type="MarginContainer" parent="Panel"]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="Row" type="HBoxContainer" parent="Panel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="ThrottleColumn" type="VBoxContainer" parent="Panel/Margin/Row"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Panel/Margin/Row/ThrottleColumn"]
+layout_mode = 2
+text = "Throttle"
+horizontal_alignment = 1
+
+[node name="ThrottleSlider" type="VSlider" parent="Panel/Margin/Row/ThrottleColumn"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(120, 440)
+layout_mode = 2
+size_flags_vertical = 3
+focus_mode = 0
+theme_override_icons/grabber = SubResource("GradientTexture2D_grabber")
+theme_override_icons/grabber_highlight = SubResource("GradientTexture2D_grabber_hover")
+theme_override_styles/slider = SubResource("StyleBoxFlat_throttle_track")
+max_value = 11.0
+step = 0.1
+tick_count = 12
+ticks_on_borders = true
+
+[node name="ThrottleLabel" type="Label" parent="Panel/Margin/Row/ThrottleColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "0.0"
+horizontal_alignment = 1
+
+[node name="HeatColumn" type="VBoxContainer" parent="Panel/Margin/Row"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Panel/Margin/Row/HeatColumn"]
+layout_mode = 2
+text = "Heat"
+horizontal_alignment = 1
+
+[node name="HeatBar" type="ProgressBar" parent="Panel/Margin/Row/HeatColumn"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(60, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 3
+theme_override_styles/background = SubResource("StyleBoxFlat_heat_bg")
+fill_mode = 3
+show_percentage = false
+
+[node name="InfoColumn" type="VBoxContainer" parent="Panel/Margin/Row"]
+custom_minimum_size = Vector2(320, 0)
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="SpeedLabel" type="Label" parent="Panel/Margin/Row/InfoColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 56
+text = "0 km/h"
+
+[node name="OutputLabel" type="Label" parent="Panel/Margin/Row/InfoColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Engine 0.0 / 11"
+
+[node name="GradeLabel" type="Label" parent="Panel/Margin/Row/InfoColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Track: Flat"
+
+[node name="AheadLabel" type="Label" parent="Panel/Margin/Row/InfoColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Ahead: Flat"
+
+[node name="ConditionsLabel" type="Label" parent="Panel/Margin/Row/InfoColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="WarningLabel" type="Label" parent="Panel/Margin/Row/InfoColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(1, 0.3, 0.2, 1)
+theme_override_font_sizes/font_size = 36
+
+[node name="BrakeButton" type="Button" parent="Panel/Margin/Row/InfoColumn"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 110)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 40
+text = "BRAKE (hold)"
