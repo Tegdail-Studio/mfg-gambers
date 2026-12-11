@@ -5,6 +5,8 @@ signal overheated
 signal cooled_down
 
 const MAX_THROTTLE: float = 11.0
+const MAX_BRAKE: float = 10.0
+const MAX_DAMAGE: float = 100.0
 const MAX_HEAT: float = 100.0
 const COOLED_DOWN_HEAT: float = 85.0
 
@@ -33,13 +35,18 @@ const COOLED_DOWN_HEAT: float = 85.0
 @export var cooling_rate: float = 8.0
 @export var uphill_heat_factor: float = 5.0
 
+@export_group("Damage")
+@export var fighting_brake_damage_rate: float = 10.0
+
 @export_group("Brake Sparks")
 @export var spark_min_speed: float = 150.0
 @export var spark_full_speed: float = 700.0
 
 var throttle: float = 0.0
 var engine_output: float = 0.0
-var braking: bool = false
+var brake: float = 0.0
+var engine_damage: float = 0.0
+var fighting_brake: bool = false
 var heat: float = 0.0
 var grade: float = 0.0
 var wheel_slipping: bool = false
@@ -64,6 +71,7 @@ func _physics_process(delta: float) -> void:
 	_update_grade(delta)
 	_update_speed(delta)
 	_update_heat(delta)
+	_update_damage(delta)
 	move_and_slide()
 	_camera.rotation = atan(grade) * tilt_scale
 	_sprite.speed_scale = clampf(velocity.x / 400.0, 0.0, 3.0)
@@ -74,8 +82,8 @@ func set_throttle(value: float) -> void:
 	throttle = clampf(value, 0.0, MAX_THROTTLE)
 
 
-func set_braking(value: bool) -> void:
-	braking = value
+func set_brake(value: float) -> void:
+	brake = clampf(value, 0.0, MAX_BRAKE)
 
 
 func grade_at(x: float) -> float:
@@ -84,8 +92,9 @@ func grade_at(x: float) -> float:
 
 
 func _update_brake_sparks() -> void:
-	_brake_sparks.emitting = braking and velocity.x > spark_min_speed
+	_brake_sparks.emitting = brake > 0.0 and velocity.x > spark_min_speed
 	var intensity: float = inverse_lerp(spark_min_speed, spark_full_speed, velocity.x)
+	intensity *= brake / MAX_BRAKE
 	_brake_sparks.speed_scale = lerpf(0.7, 1.4, clampf(intensity, 0.0, 1.0))
 
 
@@ -107,8 +116,7 @@ func _update_speed(delta: float) -> void:
 	var accel: float = traction - drag * speed - gravity_accel * grade
 	if speed > 0.0:
 		accel -= rolling_resistance
-		if braking:
-			accel -= brake_decel * weather.brake_multiplier
+		accel -= brake_decel * brake / MAX_BRAKE * weather.brake_multiplier
 	velocity.x = maxf(speed + accel * delta, 0.0)
 
 
@@ -126,6 +134,15 @@ func _update_heat(delta: float) -> void:
 	elif is_overheated and heat <= COOLED_DOWN_HEAT:
 		is_overheated = false
 		cooled_down.emit()
+
+
+func _update_damage(delta: float) -> void:
+	fighting_brake = throttle > 0.0 and brake > 0.0
+	if not fighting_brake:
+		return
+	var strain: float = (throttle / MAX_THROTTLE) * (brake / MAX_BRAKE)
+	var damage_input: float = fighting_brake_damage_rate * strain * delta
+	engine_damage = minf(engine_damage + damage_input, MAX_DAMAGE)
 
 
 func _region() -> Region:

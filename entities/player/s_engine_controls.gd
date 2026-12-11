@@ -16,14 +16,16 @@ var _flash_time: float = 0.0
 
 @onready var _throttle_slider: VSlider = %ThrottleSlider
 @onready var _throttle_label: Label = %ThrottleLabel
+@onready var _brake_slider: HSlider = %BrakeSlider
+@onready var _brake_label: Label = %BrakeLabel
 @onready var _heat_bar: ProgressBar = %HeatBar
 @onready var _output_label: Label = %OutputLabel
 @onready var _speed_label: Label = %SpeedLabel
 @onready var _grade_label: Label = %GradeLabel
 @onready var _ahead_label: Label = %AheadLabel
 @onready var _conditions_label: Label = %ConditionsLabel
+@onready var _damage_label: Label = %DamageLabel
 @onready var _warning_label: Label = %WarningLabel
-@onready var _brake_button: Button = %BrakeButton
 
 
 func _ready() -> void:
@@ -33,18 +35,21 @@ func _ready() -> void:
 	_throttle_slider.add_theme_stylebox_override(&"grabber_area", _throttle_fill)
 	_throttle_slider.add_theme_stylebox_override(&"grabber_area_highlight", _throttle_fill)
 	_heat_bar.add_theme_stylebox_override(&"fill", _heat_fill)
-	_brake_button.button_down.connect(train.set_braking.bind(true))
-	_brake_button.button_up.connect(train.set_braking.bind(false))
+	_brake_slider.max_value = Train.MAX_BRAKE
+	_brake_slider.value = train.brake
+	_brake_slider.value_changed.connect(train.set_brake)
 
 
 func _process(delta: float) -> void:
 	_flash_time += delta
 	_throttle_label.text = "%.1f" % train.throttle
 	_throttle_fill.bg_color = _heat_color(train.throttle / Train.MAX_THROTTLE)
+	_brake_label.text = "%.1f" % train.brake
 	_output_label.text = "Engine %.1f / %d" % [train.engine_output, Train.MAX_THROTTLE]
 	_speed_label.text = "%d km/h" % roundi(train.velocity.x * SPEED_TO_KMH)
 	_heat_bar.value = train.heat
 	_heat_fill.bg_color = _heat_color(train.heat / Train.MAX_HEAT)
+	_damage_label.text = "Damage: %d%%" % floori(train.engine_damage / Train.MAX_DAMAGE * 100.0)
 	_grade_label.text = "Track: %s" % _describe_grade(train.grade)
 	var ahead_grade: float = train.grade_at(train.global_position.x + GRADE_LOOKAHEAD)
 	_ahead_label.text = "Ahead: %s" % _describe_grade(ahead_grade)
@@ -61,6 +66,8 @@ func _update_warning() -> void:
 		warnings.append("OVERHEATING!")
 	elif train.heat >= HOT_HEAT:
 		warnings.append("ENGINE HOT")
+	if train.fighting_brake:
+		warnings.append("FIGHTING BRAKES")
 	if train.wheel_slipping:
 		warnings.append("WHEEL SLIP")
 	_warning_label.text = "\n".join(warnings)
