@@ -7,3 +7,8 @@
 script = ExtResource("1_weather")
 display_name = "Sandstorm"
 effect_scene = ExtResource("2_effect")
+adhesion_multiplier = 0.8
+brake_multiplier = 0.85
+cooling_multiplier = 0.6
+drag_multiplier = 1.5
+rolling_resistance_multiplier = 1.5

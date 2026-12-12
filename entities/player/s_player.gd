@@ -22,7 +22,7 @@ const COOLED_DOWN_HEAT: float = 85.0
 @export var brake_decel: float = 300.0
 
 @export_group("Environment")
-@export var environment_effects: bool = false
+@export var environment_effects: bool = true
 
 @export_group("Terrain")
 @export var gravity_accel: float = 1500.0
@@ -31,7 +31,7 @@ const COOLED_DOWN_HEAT: float = 85.0
 @export var tilt_scale: float = 4.0
 
 @export_group("Heat")
-@export var max_heat_input: float = 14.0
+@export var max_heat_input: float = 20.0
 @export var cooling_rate: float = 8.0
 @export var uphill_heat_factor: float = 5.0
 
@@ -106,16 +106,21 @@ func _update_grade(delta: float) -> void:
 
 func _update_speed(delta: float) -> void:
 	var weather: Weather = _weather()
-	var adhesion: float = base_adhesion * weather.adhesion_multiplier
+	var region: Region = _region()
+	var adhesion: float = base_adhesion * weather.adhesion_multiplier * region.adhesion_multiplier
 	var traction: float = engine_output / MAX_THROTTLE * max_tractive_accel
 	wheel_slipping = traction > adhesion
 	if wheel_slipping:
 		traction = adhesion * slip_grip
 
 	var speed: float = velocity.x
-	var accel: float = traction - drag * speed - gravity_accel * grade
+	var drag_force: float = drag * weather.drag_multiplier * speed
+	var rolling_multiplier: float = (
+			weather.rolling_resistance_multiplier * region.rolling_resistance_multiplier
+	)
+	var accel: float = traction - drag_force - gravity_accel * grade
 	if speed > 0.0:
-		accel -= rolling_resistance
+		accel -= rolling_resistance * rolling_multiplier
 		accel -= brake_decel * brake / MAX_BRAKE * weather.brake_multiplier
 	velocity.x = maxf(speed + accel * delta, 0.0)
 
