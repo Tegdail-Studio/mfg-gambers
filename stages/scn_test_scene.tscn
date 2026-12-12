@@ -11,6 +11,8 @@
 [ext_resource type="PackedScene" path="res://entities/powerups/scn_powerup_display.tscn" id="10_powerups"]
 [ext_resource type="PackedScene" path="res://entities/player/scn_engine_controls.tscn" id="11_controls"]
 [ext_resource type="PackedScene" path="res://entities/background/scn_background_props.tscn" id="12_props"]
+[ext_resource type="PackedScene" path="res://entities/towns/scn_town_banner.tscn" id="13_banner"]
+[ext_resource type="PackedScene" path="res://entities/jobs/scn_job_board.tscn" id="14_jobs"]
 
 [node name="TestScene" type="Node2D" unique_id=398952070]
 
@@ -37,4 +39,10 @@ position = Vector2(0, -18)
 [node name="PowerupDisplay" parent="." unique_id=1570399897 instance=ExtResource("10_powerups")]
 
 [node name="EngineControls" parent="." unique_id=751331121 node_paths=PackedStringArray("train") instance=ExtResource("11_controls")]
+train = NodePath("../CharacterBody2D")
+
+[node name="TownBanner" parent="." node_paths=PackedStringArray("train") instance=ExtResource("13_banner")]
+train = NodePath("../CharacterBody2D")
+
+[node name="JobBoard" parent="." node_paths=PackedStringArray("train") instance=ExtResource("14_jobs")]
 train = NodePath("../CharacterBody2D")

@@ -20,6 +20,9 @@ const WRECK_COLOR := Color(0.22, 0.19, 0.17)
 @export var rolling_resistance: float = 8.0
 @export var brake_decel: float = 300.0
 
+@export_group("Cargo")
+@export var cargo_mass_factor: float = 0.025
+
 @export_group("Environment")
 @export var environment_effects: bool = true
 
@@ -120,7 +123,8 @@ func _update_speed(delta: float) -> void:
 	var weather: Weather = _weather()
 	var region: Region = _region()
 	var adhesion: float = base_adhesion * weather.adhesion_multiplier * region.adhesion_multiplier
-	var traction: float = engine_output / MAX_THROTTLE * max_tractive_accel
+	var mass: float = 1.0 + JobManager.cargo_weight * cargo_mass_factor
+	var traction: float = engine_output / MAX_THROTTLE * max_tractive_accel / mass
 	wheel_slipping = traction > adhesion
 	if wheel_slipping:
 		traction = adhesion * slip_grip
@@ -133,7 +137,7 @@ func _update_speed(delta: float) -> void:
 	var accel: float = traction - drag_force - gravity_accel * grade
 	if speed > 0.0:
 		accel -= rolling_resistance * rolling_multiplier
-		accel -= brake_decel * brake / MAX_BRAKE * weather.brake_multiplier
+		accel -= brake_decel * brake / MAX_BRAKE * weather.brake_multiplier / mass
 	velocity.x = maxf(speed + accel * delta, 0.0)
 
 
