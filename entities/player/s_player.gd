@@ -1,14 +1,13 @@
 class_name Train
 extends CharacterBody2D
 
-signal overheated
-signal cooled_down
+signal exploded
 
 const MAX_THROTTLE: float = 11.0
 const MAX_BRAKE: float = 10.0
 const MAX_DAMAGE: float = 100.0
 const MAX_HEAT: float = 100.0
-const COOLED_DOWN_HEAT: float = 85.0
+const WRECK_COLOR := Color(0.22, 0.19, 0.17)
 
 @export_group("Traction")
 @export var max_tractive_accel: float = 185.0
@@ -42,6 +41,10 @@ const COOLED_DOWN_HEAT: float = 85.0
 @export var spark_min_speed: float = 150.0
 @export var spark_full_speed: float = 700.0
 
+@export_group("Explosion")
+@export var shake_strength: float = 3.0
+@export var shake_duration: float = 0.8
+
 var throttle: float = 0.0
 var engine_output: float = 0.0
 var brake: float = 0.0
@@ -50,14 +53,18 @@ var fighting_brake: bool = false
 var heat: float = 0.0
 var grade: float = 0.0
 var wheel_slipping: bool = false
-var is_overheated: bool = false
+var is_exploded: bool = false
 
 var _grade_amplitude: float = 0.0
 var _neutral_region := Region.new()
 var _neutral_weather := Weather.new()
+var _shake_time: float = 0.0
 
 @onready var _sprite: AnimatedSprite2D = $Sprite
 @onready var _brake_sparks: CPUParticles2D = $BrakeSparks
+@onready var _explosion: CPUParticles2D = $Explosion
+@onready var _debris: CPUParticles2D = $Debris
+@onready var _smoke: CPUParticles2D = $Smoke
 @onready var _camera: Camera2D = $Camera2D
 
 
@@ -76,13 +83,18 @@ func _physics_process(delta: float) -> void:
 	_camera.rotation = atan(grade) * tilt_scale
 	_sprite.speed_scale = clampf(velocity.x / 400.0, 0.0, 3.0)
 	_update_brake_sparks()
+	_update_shake(delta)
 
 
 func set_throttle(value: float) -> void:
+	if is_exploded:
+		return
 	throttle = clampf(value, 0.0, MAX_THROTTLE)
 
 
 func set_brake(value: float) -> void:
+	if is_exploded:
+		return
 	brake = clampf(value, 0.0, MAX_BRAKE)
 
 
@@ -133,12 +145,28 @@ func _update_heat(delta: float) -> void:
 	var cooling: float = cooling_rate * cooling_multiplier * heat / MAX_HEAT
 	heat = clampf(heat + (heat_input - cooling) * delta, 0.0, MAX_HEAT)
 
-	if not is_overheated and heat >= MAX_HEAT:
-		is_overheated = true
-		overheated.emit()
-	elif is_overheated and heat <= COOLED_DOWN_HEAT:
-		is_overheated = false
-		cooled_down.emit()
+	if not is_exploded and heat >= MAX_HEAT:
+		_explode()
+
+
+func _explode() -> void:
+	is_exploded = true
+	throttle = 0.0
+	engine_output = 0.0
+	brake = MAX_BRAKE
+	_sprite.stop()
+	_sprite.modulate = WRECK_COLOR
+	_explosion.restart()
+	_debris.restart()
+	_smoke.emitting = true
+	_shake_time = shake_duration
+	exploded.emit()
+
+
+func _update_shake(delta: float) -> void:
+	_shake_time = maxf(_shake_time - delta, 0.0)
+	var strength: float = shake_strength * _shake_time / shake_duration
+	_camera.offset = Vector2(randf_range(-1.0, 1.0), randf_range(-1.0, 1.0)) * strength
 
 
 func _update_damage(delta: float) -> void:

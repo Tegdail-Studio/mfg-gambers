@@ -4,6 +4,7 @@ const SPEED_TO_KMH: float = 0.12
 const GRADE_LOOKAHEAD: float = 2500.0
 const FLAT_GRADE: float = 0.005
 const HOT_HEAT: float = 75.0
+const CRITICAL_HEAT: float = 90.0
 const COOL_COLOR := Color(0.3, 0.75, 0.35)
 const WARM_COLOR := Color(0.95, 0.75, 0.2)
 const HOT_COLOR := Color(0.95, 0.2, 0.15)
@@ -38,6 +39,7 @@ func _ready() -> void:
 	_brake_slider.max_value = Train.MAX_BRAKE
 	_brake_slider.value = train.brake
 	_brake_slider.value_changed.connect(train.set_brake)
+	train.exploded.connect(_on_train_exploded)
 
 
 func _process(delta: float) -> void:
@@ -62,7 +64,9 @@ func _process(delta: float) -> void:
 
 func _update_warning() -> void:
 	var warnings: PackedStringArray = []
-	if train.is_overheated:
+	if train.is_exploded:
+		warnings.append("ENGINE EXPLODED!")
+	elif train.heat >= CRITICAL_HEAT:
 		warnings.append("OVERHEATING!")
 	elif train.heat >= HOT_HEAT:
 		warnings.append("ENGINE HOT")
@@ -72,7 +76,15 @@ func _update_warning() -> void:
 		warnings.append("WHEEL SLIP")
 	_warning_label.text = "\n".join(warnings)
 	var flash: float = 0.5 + 0.5 * sin(_flash_time * 12.0)
-	_warning_label.modulate.a = flash if train.is_overheated else 1.0
+	var is_critical: bool = train.is_exploded or train.heat >= CRITICAL_HEAT
+	_warning_label.modulate.a = flash if is_critical else 1.0
+
+
+func _on_train_exploded() -> void:
+	_throttle_slider.set_value_no_signal(train.throttle)
+	_throttle_slider.editable = false
+	_brake_slider.set_value_no_signal(train.brake)
+	_brake_slider.editable = false
 
 
 func _heat_color(ratio: float) -> Color:
