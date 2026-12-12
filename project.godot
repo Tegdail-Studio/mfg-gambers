@@ -21,6 +21,8 @@ DataManager="*uid://7pl0feai74s6"
 PowerupManager="*res://entities/powerups/s_powerup_manager.gd"
 RegionManager="*res://environments/regions/s_region_manager.gd"
 WeatherManager="*res://environments/weather/s_weather_manager.gd"
+TownManager="*res://entities/towns/s_town_manager.gd"
+JobManager="*res://entities/jobs/s_job_manager.gd"
 
 [display]
 

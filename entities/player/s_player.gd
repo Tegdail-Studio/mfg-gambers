@@ -1,12 +1,13 @@
 class_name Train
 extends CharacterBody2D
 
-signal overheated
-signal cooled_down
+signal exploded
 
 const MAX_THROTTLE: float = 11.0
+const MAX_BRAKE: float = 10.0
+const MAX_DAMAGE: float = 100.0
 const MAX_HEAT: float = 100.0
-const COOLED_DOWN_HEAT: float = 85.0
+const WRECK_COLOR := Color(0.22, 0.19, 0.17)
 
 @export_group("Traction")
 @export var max_tractive_accel: float = 185.0
@@ -19,8 +20,11 @@ const COOLED_DOWN_HEAT: float = 85.0
 @export var rolling_resistance: float = 8.0
 @export var brake_decel: float = 300.0
 
+@export_group("Cargo")
+@export var cargo_mass_factor: float = 0.025
+
 @export_group("Environment")
-@export var environment_effects: bool = false
+@export var environment_effects: bool = true
 
 @export_group("Terrain")
 @export var gravity_accel: float = 1500.0
@@ -29,28 +33,41 @@ const COOLED_DOWN_HEAT: float = 85.0
 @export var tilt_scale: float = 4.0
 
 @export_group("Heat")
-@export var max_heat_input: float = 14.0
+@export var max_heat_input: float = 20.0
 @export var cooling_rate: float = 8.0
 @export var uphill_heat_factor: float = 5.0
+
+@export_group("Damage")
+@export var fighting_brake_damage_rate: float = 10.0
 
 @export_group("Brake Sparks")
 @export var spark_min_speed: float = 150.0
 @export var spark_full_speed: float = 700.0
 
+@export_group("Explosion")
+@export var shake_strength: float = 3.0
+@export var shake_duration: float = 0.8
+
 var throttle: float = 0.0
 var engine_output: float = 0.0
-var braking: bool = false
+var brake: float = 0.0
+var engine_damage: float = 0.0
+var fighting_brake: bool = false
 var heat: float = 0.0
 var grade: float = 0.0
 var wheel_slipping: bool = false
-var is_overheated: bool = false
+var is_exploded: bool = false
 
 var _grade_amplitude: float = 0.0
 var _neutral_region := Region.new()
 var _neutral_weather := Weather.new()
+var _shake_time: float = 0.0
 
 @onready var _sprite: AnimatedSprite2D = $Sprite
 @onready var _brake_sparks: CPUParticles2D = $BrakeSparks
+@onready var _explosion: CPUParticles2D = $Explosion
+@onready var _debris: CPUParticles2D = $Debris
+@onready var _smoke: CPUParticles2D = $Smoke
 @onready var _camera: Camera2D = $Camera2D
 
 
@@ -64,18 +81,24 @@ func _physics_process(delta: float) -> void:
 	_update_grade(delta)
 	_update_speed(delta)
 	_update_heat(delta)
+	_update_damage(delta)
 	move_and_slide()
 	_camera.rotation = atan(grade) * tilt_scale
 	_sprite.speed_scale = clampf(velocity.x / 400.0, 0.0, 3.0)
 	_update_brake_sparks()
+	_update_shake(delta)
 
 
 func set_throttle(value: float) -> void:
+	if is_exploded:
+		return
 	throttle = clampf(value, 0.0, MAX_THROTTLE)
 
 
-func set_braking(value: bool) -> void:
-	braking = value
+func set_brake(value: float) -> void:
+	if is_exploded:
+		return
+	brake = clampf(value, 0.0, MAX_BRAKE)
 
 
 func grade_at(x: float) -> float:
@@ -84,8 +107,9 @@ func grade_at(x: float) -> float:
 
 
 func _update_brake_sparks() -> void:
-	_brake_sparks.emitting = braking and velocity.x > spark_min_speed
+	_brake_sparks.emitting = brake > 0.0 and velocity.x > spark_min_speed
 	var intensity: float = inverse_lerp(spark_min_speed, spark_full_speed, velocity.x)
+	intensity *= brake / MAX_BRAKE
 	_brake_sparks.speed_scale = lerpf(0.7, 1.4, clampf(intensity, 0.0, 1.0))
 
 
@@ -97,18 +121,23 @@ func _update_grade(delta: float) -> void:
 
 func _update_speed(delta: float) -> void:
 	var weather: Weather = _weather()
-	var adhesion: float = base_adhesion * weather.adhesion_multiplier
-	var traction: float = engine_output / MAX_THROTTLE * max_tractive_accel
+	var region: Region = _region()
+	var adhesion: float = base_adhesion * weather.adhesion_multiplier * region.adhesion_multiplier
+	var mass: float = 1.0 + JobManager.cargo_weight * cargo_mass_factor
+	var traction: float = engine_output / MAX_THROTTLE * max_tractive_accel / mass
 	wheel_slipping = traction > adhesion
 	if wheel_slipping:
 		traction = adhesion * slip_grip
 
 	var speed: float = velocity.x
-	var accel: float = traction - drag * speed - gravity_accel * grade
+	var drag_force: float = drag * weather.drag_multiplier * speed
+	var rolling_multiplier: float = (
+			weather.rolling_resistance_multiplier * region.rolling_resistance_multiplier
+	)
+	var accel: float = traction - drag_force - gravity_accel * grade
 	if speed > 0.0:
-		accel -= rolling_resistance
-		if braking:
-			accel -= brake_decel * weather.brake_multiplier
+		accel -= rolling_resistance * rolling_multiplier
+		accel -= brake_decel * brake / MAX_BRAKE * weather.brake_multiplier / mass
 	velocity.x = maxf(speed + accel * delta, 0.0)
 
 
@@ -120,12 +149,37 @@ func _update_heat(delta: float) -> void:
 	var cooling: float = cooling_rate * cooling_multiplier * heat / MAX_HEAT
 	heat = clampf(heat + (heat_input - cooling) * delta, 0.0, MAX_HEAT)
 
-	if not is_overheated and heat >= MAX_HEAT:
-		is_overheated = true
-		overheated.emit()
-	elif is_overheated and heat <= COOLED_DOWN_HEAT:
-		is_overheated = false
-		cooled_down.emit()
+	if not is_exploded and heat >= MAX_HEAT:
+		_explode()
+
+
+func _explode() -> void:
+	is_exploded = true
+	throttle = 0.0
+	engine_output = 0.0
+	brake = MAX_BRAKE
+	_sprite.stop()
+	_sprite.modulate = WRECK_COLOR
+	_explosion.restart()
+	_debris.restart()
+	_smoke.emitting = true
+	_shake_time = shake_duration
+	exploded.emit()
+
+
+func _update_shake(delta: float) -> void:
+	_shake_time = maxf(_shake_time - delta, 0.0)
+	var strength: float = shake_strength * _shake_time / shake_duration
+	_camera.offset = Vector2(randf_range(-1.0, 1.0), randf_range(-1.0, 1.0)) * strength
+
+
+func _update_damage(delta: float) -> void:
+	fighting_brake = throttle > 0.0 and brake > 0.0
+	if not fighting_brake:
+		return
+	var strain: float = (throttle / MAX_THROTTLE) * (brake / MAX_BRAKE)
+	var damage_input: float = fighting_brake_damage_rate * strain * delta
+	engine_damage = minf(engine_damage + damage_input, MAX_DAMAGE)
 
 
 func _region() -> Region:

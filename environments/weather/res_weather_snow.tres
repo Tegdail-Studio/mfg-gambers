@@ -7,3 +7,7 @@
 script = ExtResource("1_weather")
 display_name = "Snowing"
 effect_scene = ExtResource("2_effect")
+adhesion_multiplier = 0.5
+brake_multiplier = 0.55
+cooling_multiplier = 1.4
+rolling_resistance_multiplier = 1.6

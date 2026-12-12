@@ -5,3 +5,7 @@
 [resource]
 script = ExtResource("1_weather")
 display_name = "Hail"
+adhesion_multiplier = 0.7
+brake_multiplier = 0.75
+cooling_multiplier = 1.2
+drag_multiplier = 1.2
