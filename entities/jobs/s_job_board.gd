@@ -60,10 +60,16 @@ func _update_stop() -> void:
 		_stop_label.text = "Stopped at %s" % town.display_name
 		return
 	var x: float = train.global_position.x
-	var next: Town = TownManager.next_town_after(x)
+	var next: Town = (
+			TownManager.previous_town_before(x) if train.reversed
+			else TownManager.next_town_after(x)
+	)
+	if not next:
+		_stop_label.text = "No stops behind you"
+		return
 	_stop_label.text = "Next stop: %s in %.2f km" % [
 		next.display_name,
-		TownManager.distance_km(x, next.position_x),
+		absf(TownManager.distance_km(x, next.position_x)),
 	]
 
 

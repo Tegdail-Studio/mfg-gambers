@@ -1,0 +1,43 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://environments/days/s_day_banner.gd" id="1_banner"]
+
+[node name="DayBanner" type="CanvasLayer"]
+layer = 43
+script = ExtResource("1_banner")
+
+[node name="Root" type="VBoxContainer" parent="."]
+unique_name_in_owner = true
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -700.0
+offset_top = -300.0
+offset_right = 700.0
+offset_bottom = 0.0
+pivot_offset = Vector2(700, 150)
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+alignment = 1
+
+[node name="DayLabel" type="Label" parent="Root"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.95, 0.85, 1)
+theme_override_colors/font_outline_color = Color(0.1, 0.07, 0.05, 1)
+theme_override_constants/outline_size = 36
+theme_override_font_sizes/font_size = 240
+text = "Day 1"
+horizontal_alignment = 1
+
+[node name="SubtitleLabel" type="Label" parent="Root"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.85, 0.35, 1)
+theme_override_colors/font_outline_color = Color(0.1, 0.07, 0.05, 1)
+theme_override_constants/outline_size = 14
+theme_override_font_sizes/font_size = 48
+horizontal_alignment = 1

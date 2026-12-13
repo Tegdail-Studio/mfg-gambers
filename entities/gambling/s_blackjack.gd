@@ -47,10 +47,15 @@ func open() -> void:
 	var town: Town = TownManager.current_town
 	if not town:
 		_result_label.text = "No tables out here. Stop at a town to gamble."
-	elif town.gambled:
-		_result_label.text = "You've already played in %s. Try the next town." % town.display_name
+	elif town.gambled_today():
+		_result_label.text = (
+				"You've already played in %s today. Come back tomorrow or try the next town."
+				% town.display_name
+		)
 	else:
-		_result_label.text = "One hand per town. Win, and win a powerup. Lose, and lose one."
+		_result_label.text = (
+				"One hand per town each day. Win, and win a powerup. Lose, and lose one."
+		)
 	_set_buttons(_can_deal(), false, false, true)
 	show()
 	get_tree().paused = true
@@ -66,7 +71,7 @@ func close() -> void:
 func _deal() -> void:
 	if not _can_deal():
 		return
-	TownManager.current_town.gambled = true
+	TownManager.current_town.gambled_day = DayManager.day
 	_busy = true
 	_clear_table()
 	_result_label.text = ""
@@ -152,7 +157,7 @@ func _finish_tie(message: String) -> void:
 
 func _can_deal() -> bool:
 	var town: Town = TownManager.current_town
-	return town != null and not town.gambled
+	return town != null and not town.gambled_today()
 
 
 func _apply_stakes(result: Result) -> String:

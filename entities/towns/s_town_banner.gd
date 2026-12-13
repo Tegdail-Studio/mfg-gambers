@@ -23,14 +23,14 @@ func _process(delta: float) -> void:
 
 
 func _physics_process(_delta: float) -> void:
-	TownManager.update_train(train.global_position.x, train.velocity.x)
+	TownManager.update_train(train.global_position.x, train.speed())
 
 
 func _hint_for(town: Town) -> String:
 	if TownManager.current_town != town:
 		return "Stop here to visit"
-	if town.gambled:
-		return "Stopped"
+	if town.gambled_today():
+		return "Stopped - Tables reopen tomorrow"
 	return "Stopped - Press %s to gamble" % _gamble_key()
 
 

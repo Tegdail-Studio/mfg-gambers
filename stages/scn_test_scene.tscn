@@ -13,6 +13,7 @@
 [ext_resource type="PackedScene" path="res://entities/background/scn_background_props.tscn" id="12_props"]
 [ext_resource type="PackedScene" path="res://entities/towns/scn_town_banner.tscn" id="13_banner"]
 [ext_resource type="PackedScene" path="res://entities/jobs/scn_job_board.tscn" id="14_jobs"]
+[ext_resource type="PackedScene" path="res://environments/days/scn_day_banner.tscn" id="15_day_banner"]
 
 [node name="TestScene" type="Node2D" unique_id=398952070]
 
@@ -46,3 +47,5 @@ train = NodePath("../CharacterBody2D")
 
 [node name="JobBoard" parent="." unique_id=1500008790 node_paths=PackedStringArray("train") instance=ExtResource("14_jobs")]
 train = NodePath("../CharacterBody2D")
+
+[node name="DayBanner" parent="." instance=ExtResource("15_day_banner")]
