@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="Weather" format=3]
+[gd_resource type="Resource" script_class="Weather" format=3 uid="uid://bm5rx2alm86ei"]
 
 [ext_resource type="Script" uid="uid://cne7mjpj7e4pf" path="res://environments/weather/s_weather.gd" id="1_weather"]
 [ext_resource type="PackedScene" uid="uid://bn0jqlwjh1c1j" path="res://environments/weather/scn_snow.tscn" id="2_effect"]

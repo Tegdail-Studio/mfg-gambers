@@ -1,6 +1,6 @@
-[gd_resource type="Resource" script_class="Weather" format=3]
+[gd_resource type="Resource" script_class="Weather" format=3 uid="uid://bgge3arf8kfjb"]
 
-[ext_resource type="Script" path="res://environments/weather/s_weather.gd" id="1_weather"]
+[ext_resource type="Script" uid="uid://cne7mjpj7e4pf" path="res://environments/weather/s_weather.gd" id="1_weather"]
 [ext_resource type="PackedScene" uid="uid://b2x3s3v78lhq" path="res://environments/weather/scn_sandstorm.tscn" id="2_effect"]
 [ext_resource type="Script" uid="uid://d1c0u6unif528" path="res://environments/regions/s_region.gd" id="10_region_script"]
 [ext_resource type="Resource" uid="uid://ccfbymimmqy6w" path="res://environments/regions/region_desert.tres" id="11_desert"]
