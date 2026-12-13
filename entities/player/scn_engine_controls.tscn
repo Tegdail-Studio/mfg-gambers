@@ -172,6 +172,13 @@ layout_mode = 2
 focus_mode = 0
 text = "Reverser: FWD"
 
+[node name="RestartDayButton" type="Button" parent="Panel/Margin/Row/InfoColumn"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+focus_mode = 0
+text = "Restart Day"
+
 [node name="BrakeRow" type="HBoxContainer" parent="Panel/Margin/Row/InfoColumn"]
 layout_mode = 2
 theme_override_constants/separation = 12

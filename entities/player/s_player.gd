@@ -65,6 +65,9 @@ var _grade_amplitude: float = 0.0
 var _neutral_region := Region.new()
 var _neutral_weather := Weather.new()
 var _shake_time: float = 0.0
+var _saved_x: float = 0.0
+var _saved_damage: float = 0.0
+var _saved_reversed: bool = false
 
 @onready var _sprite: AnimatedSprite2D = $Sprite
 @onready var _brake_sparks: CPUParticles2D = $BrakeSparks
@@ -77,6 +80,9 @@ var _shake_time: float = 0.0
 func _ready() -> void:
 	_sprite.play(&"drive")
 	_grade_amplitude = RegionManager.current_region.grade_amplitude
+	DayManager.day_started.connect(_save_day_state.unbind(1))
+	DayManager.day_restarted.connect(_restore_day_state.unbind(1))
+	_save_day_state()
 
 
 func _physics_process(delta: float) -> void:
@@ -203,6 +209,29 @@ func _explode() -> void:
 	_smoke.emitting = true
 	_shake_time = shake_duration
 	exploded.emit()
+
+
+func _save_day_state() -> void:
+	_saved_x = global_position.x
+	_saved_damage = engine_damage
+	_saved_reversed = reversed
+
+
+func _restore_day_state() -> void:
+	global_position.x = _saved_x
+	velocity = Vector2.ZERO
+	throttle = 0.0
+	engine_output = 0.0
+	brake = 0.0
+	heat = 0.0
+	engine_damage = _saved_damage
+	reversed = _saved_reversed
+	is_exploded = false
+	_shake_time = 0.0
+	_smoke.emitting = false
+	_sprite.modulate = Color.WHITE
+	_sprite.play(&"drive")
+	reversed_changed.emit()
 
 
 func _update_shake(delta: float) -> void:

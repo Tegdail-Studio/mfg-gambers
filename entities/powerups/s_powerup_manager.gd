@@ -24,6 +24,15 @@ var debuff_pool: Array[Powerup] = [
 var powerups: Array[Powerup] = []
 var debuffs: Array[Powerup] = []
 
+var _saved_powerups: Array[Powerup] = []
+var _saved_debuffs: Array[Powerup] = []
+
+
+func _ready() -> void:
+	DayManager.day_started.connect(_save_day_state.unbind(1))
+	DayManager.day_restarted.connect(_restore_day_state.unbind(1))
+	_save_day_state()
+
 
 func grant_powerup() -> Powerup:
 	var powerup: Powerup = powerup_pool.pick_random()
@@ -57,3 +66,14 @@ func has_effect(flag: StringName) -> bool:
 		if effect.get(flag):
 			return true
 	return false
+
+
+func _save_day_state() -> void:
+	_saved_powerups = powerups.duplicate()
+	_saved_debuffs = debuffs.duplicate()
+
+
+func _restore_day_state() -> void:
+	powerups = _saved_powerups.duplicate()
+	debuffs = _saved_debuffs.duplicate()
+	changed.emit()

@@ -29,6 +29,7 @@ var _flash_time: float = 0.0
 @onready var _warning_label: Label = %WarningLabel
 @onready var _day_label: Label = %DayLabel
 @onready var _reverse_button: Button = %ReverseButton
+@onready var _restart_day_button: Button = %RestartDayButton
 
 
 func _ready() -> void:
@@ -43,6 +44,9 @@ func _ready() -> void:
 	_brake_slider.value_changed.connect(train.set_brake)
 	train.exploded.connect(_on_train_exploded)
 	_reverse_button.pressed.connect(train.toggle_reverse)
+	_restart_day_button.hide()
+	_restart_day_button.pressed.connect(DayManager.restart_day)
+	DayManager.day_restarted.connect(_on_day_restarted.unbind(1))
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -98,6 +102,15 @@ func _on_train_exploded() -> void:
 	_throttle_slider.editable = false
 	_brake_slider.set_value_no_signal(train.brake)
 	_brake_slider.editable = false
+	_restart_day_button.show()
+
+
+func _on_day_restarted() -> void:
+	_restart_day_button.hide()
+	_throttle_slider.set_value_no_signal(train.throttle)
+	_throttle_slider.editable = true
+	_brake_slider.set_value_no_signal(train.brake)
+	_brake_slider.editable = true
 
 
 func _heat_color(ratio: float) -> Color:

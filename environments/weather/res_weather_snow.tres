@@ -1,7 +1,9 @@
-[gd_resource type="Resource" script_class="Weather" format=3]
+[gd_resource type="Resource" script_class="Weather" format=3 uid="uid://bm5rx2alm86ei"]
 
 [ext_resource type="Script" uid="uid://cne7mjpj7e4pf" path="res://environments/weather/s_weather.gd" id="1_weather"]
 [ext_resource type="PackedScene" uid="uid://bn0jqlwjh1c1j" path="res://environments/weather/scn_snow.tscn" id="2_effect"]
+[ext_resource type="Script" uid="uid://d1c0u6unif528" path="res://environments/regions/s_region.gd" id="10_region_script"]
+[ext_resource type="Resource" uid="uid://c5wur7ox2iqua" path="res://environments/regions/region_snowy.tres" id="11_snowy"]
 
 [resource]
 script = ExtResource("1_weather")
@@ -11,3 +13,5 @@ adhesion_multiplier = 0.5
 brake_multiplier = 0.55
 cooling_multiplier = 1.4
 rolling_resistance_multiplier = 1.6
+allowed_regions = Array[ExtResource("10_region_script")]([ExtResource("11_snowy")])
+weight = 1.2

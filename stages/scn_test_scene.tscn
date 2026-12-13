@@ -15,6 +15,8 @@
 [ext_resource type="PackedScene" path="res://entities/towns/scn_town_banner.tscn" id="13_banner"]
 [ext_resource type="PackedScene" path="res://entities/jobs/scn_job_board.tscn" id="14_jobs"]
 [ext_resource type="PackedScene" path="res://environments/days/scn_day_banner.tscn" id="15_day_banner"]
+[ext_resource type="PackedScene" uid="uid://bhevomfkv5v0s" path="res://map/scn_map.tscn" id="16_map"]
+[ext_resource type="PackedScene" path="res://environments/days/scn_day_clock.tscn" id="17_day_clock"]
 
 [node name="TestScene" type="Node2D" unique_id=398952070]
 
@@ -52,3 +54,8 @@ train = NodePath("../CharacterBody2D")
 train = NodePath("../CharacterBody2D")
 
 [node name="DayBanner" parent="." instance=ExtResource("15_day_banner")]
+
+[node name="Map" parent="." instance=ExtResource("16_map")]
+visible = false
+
+[node name="DayClock" parent="." instance=ExtResource("17_day_clock")]
