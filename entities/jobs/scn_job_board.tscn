@@ -1,0 +1,79 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://entities/jobs/s_job_board.gd" id="1_board"]
+
+[sub_resource type="Theme" id="Theme_board"]
+default_font_size = 22
+
+[node name="JobBoard" type="CanvasLayer"]
+layer = 45
+script = ExtResource("1_board")
+
+[node name="Panel" type="PanelContainer" parent="."]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -560.0
+offset_top = 372.0
+offset_right = -16.0
+grow_horizontal = 0
+theme = SubResource("Theme_board")
+
+[node name="Margin" type="MarginContainer" parent="Panel"]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 12
+
+[node name="Rows" type="VBoxContainer" parent="Panel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="MoneyLabel" type="Label" parent="Panel/Margin/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.85, 0.35, 1)
+theme_override_font_sizes/font_size = 40
+text = "$0"
+
+[node name="StopLabel" type="Label" parent="Panel/Margin/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="CargoLabel" type="Label" parent="Panel/Margin/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="ActiveTitle" type="Label" parent="Panel/Margin/Rows"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+text = "Active Jobs"
+
+[node name="ActiveList" type="VBoxContainer" parent="Panel/Margin/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="OffersSection" type="VBoxContainer" parent="Panel/Margin/Rows"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Separator" type="HSeparator" parent="Panel/Margin/Rows/OffersSection"]
+layout_mode = 2
+
+[node name="OffersTitle" type="Label" parent="Panel/Margin/Rows/OffersSection"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+
+[node name="OffersList" type="VBoxContainer" parent="Panel/Margin/Rows/OffersSection"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="MessageLabel" type="Label" parent="Panel/Margin/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+autowrap_mode = 3

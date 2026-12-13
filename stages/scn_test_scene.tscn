@@ -11,6 +11,9 @@
 [ext_resource type="PackedScene" path="res://entities/powerups/scn_powerup_display.tscn" id="10_powerups"]
 [ext_resource type="PackedScene" uid="uid://cbkr20ht15v0l" path="res://menus/pause-menu/scn_pause_menu.tscn" id="11_aai5o"]
 [ext_resource type="PackedScene" path="res://entities/player/scn_engine_controls.tscn" id="11_controls"]
+[ext_resource type="PackedScene" path="res://entities/background/scn_background_props.tscn" id="12_props"]
+[ext_resource type="PackedScene" path="res://entities/towns/scn_town_banner.tscn" id="13_banner"]
+[ext_resource type="PackedScene" path="res://entities/jobs/scn_job_board.tscn" id="14_jobs"]
 
 [node name="TestScene" type="Node2D" unique_id=398952070]
 
@@ -18,6 +21,8 @@
 
 [node name="RegionGround" parent="." unique_id=505941279 instance=ExtResource("5_ground")]
 position = Vector2(0, 3)
+
+[node name="BackgroundProps" parent="." instance=ExtResource("12_props")]
 
 [node name="Tracks" parent="." unique_id=208951331 instance=ExtResource("4_tracks")]
 position = Vector2(0, -18)
@@ -38,3 +43,8 @@ position = Vector2(0, -18)
 train = NodePath("../CharacterBody2D")
 
 [node name="PauseMenu" parent="." unique_id=1244448351 instance=ExtResource("11_aai5o")]
+[node name="TownBanner" parent="." node_paths=PackedStringArray("train") instance=ExtResource("13_banner")]
+train = NodePath("../CharacterBody2D")
+
+[node name="JobBoard" parent="." node_paths=PackedStringArray("train") instance=ExtResource("14_jobs")]
+train = NodePath("../CharacterBody2D")

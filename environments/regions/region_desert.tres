@@ -8,4 +8,6 @@ script = ExtResource("1_region")
 display_name = "Desert"
 ground_texture = ExtResource("2_ground")
 grade_amplitude = 0.02
+adhesion_multiplier = 0.9
+rolling_resistance_multiplier = 1.1
 cooling_multiplier = 0.7
