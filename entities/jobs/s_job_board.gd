@@ -23,6 +23,7 @@ var _message_time: float = 0.0
 
 func _ready() -> void:
 	JobManager.changed.connect(_refresh)
+	PowerupManager.changed.connect(_refresh)
 	JobManager.job_completed.connect(_on_job_completed)
 	JobManager.job_failed.connect(_on_job_failed)
 	TownManager.arrived.connect(_on_town_changed)
@@ -110,8 +111,8 @@ func _make_offer_row(job: Job) -> HBoxContainer:
 		job.cargo,
 		job.weight,
 		job.destination.display_name,
-		job.reward,
-		_format_time(job.time_limit),
+		JobManager.payout(job),
+		_format_time(JobManager.allowed_time(job)),
 		job.distance_km,
 	]
 	row.add_child(label)
@@ -129,7 +130,7 @@ func _describe_active(job: Job) -> String:
 		job.cargo,
 		job.weight,
 		job.destination.display_name,
-		job.reward,
+		JobManager.payout(job),
 		_format_time(job.time_left),
 	]
 
@@ -154,7 +155,7 @@ func _on_job_completed(job: Job) -> void:
 	_show_message("Delivered %s to %s: +$%d" % [
 		job.cargo,
 		job.destination.display_name,
-		job.reward,
+		JobManager.payout(job),
 	], GOOD_COLOR)
 
 
@@ -162,5 +163,5 @@ func _on_job_failed(job: Job) -> void:
 	_show_message("Missed %s delivery to %s. Fined $%d" % [
 		job.cargo,
 		job.destination.display_name,
-		roundi(job.reward * JobManager.FAILURE_FINE),
+		JobManager.fine(job),
 	], BAD_COLOR)

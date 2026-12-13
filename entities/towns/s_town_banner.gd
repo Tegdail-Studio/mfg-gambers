@@ -17,14 +17,28 @@ func _process(delta: float) -> void:
 	var town: Town = _town_in_range()
 	if town:
 		_name_label.text = town.display_name
-		var stopped: bool = TownManager.current_town == town
-		_hint_label.text = "Stopped" if stopped else "Stop here to visit"
+		_hint_label.text = _hint_for(town)
 	var target: float = 1.0 if town else 0.0
 	_root.modulate.a = move_toward(_root.modulate.a, target, FADE_SPEED * delta)
 
 
 func _physics_process(_delta: float) -> void:
 	TownManager.update_train(train.global_position.x, train.velocity.x)
+
+
+func _hint_for(town: Town) -> String:
+	if TownManager.current_town != town:
+		return "Stop here to visit"
+	if town.gambled:
+		return "Stopped"
+	return "Stopped - Press %s to gamble" % _gamble_key()
+
+
+func _gamble_key() -> String:
+	for event in InputMap.action_get_events(&"gamble"):
+		if event is InputEventKey:
+			return event.as_text_physical_keycode()
+	return "?"
 
 
 func _town_in_range() -> Town:

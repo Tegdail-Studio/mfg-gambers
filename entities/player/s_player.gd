@@ -123,21 +123,31 @@ func _update_speed(delta: float) -> void:
 	var weather: Weather = _weather()
 	var region: Region = _region()
 	var adhesion: float = base_adhesion * weather.adhesion_multiplier * region.adhesion_multiplier
+	adhesion *= PowerupManager.multiplier(&"adhesion_multiplier")
 	var mass: float = 1.0 + JobManager.cargo_weight * cargo_mass_factor
 	var traction: float = engine_output / MAX_THROTTLE * max_tractive_accel / mass
+	traction *= PowerupManager.multiplier(&"traction_multiplier")
 	wheel_slipping = traction > adhesion
 	if wheel_slipping:
 		traction = adhesion * slip_grip
 
 	var speed: float = velocity.x
-	var drag_force: float = drag * weather.drag_multiplier * speed
+	var drag_multiplier: float = (
+			weather.drag_multiplier * PowerupManager.multiplier(&"drag_multiplier")
+	)
+	var drag_force: float = drag * drag_multiplier * speed
 	var rolling_multiplier: float = (
-			weather.rolling_resistance_multiplier * region.rolling_resistance_multiplier
+			weather.rolling_resistance_multiplier
+			* region.rolling_resistance_multiplier
+			* PowerupManager.multiplier(&"rolling_resistance_multiplier")
+	)
+	var brake_multiplier: float = (
+			weather.brake_multiplier * PowerupManager.multiplier(&"brake_multiplier")
 	)
 	var accel: float = traction - drag_force - gravity_accel * grade
 	if speed > 0.0:
 		accel -= rolling_resistance * rolling_multiplier
-		accel -= brake_decel * brake / MAX_BRAKE * weather.brake_multiplier / mass
+		accel -= brake_decel * brake / MAX_BRAKE * brake_multiplier / mass
 	velocity.x = maxf(speed + accel * delta, 0.0)
 
 
@@ -145,7 +155,12 @@ func _update_heat(delta: float) -> void:
 	var output_fraction: float = engine_output / MAX_THROTTLE
 	var engine_load: float = 1.0 + maxf(grade, 0.0) * uphill_heat_factor
 	var heat_input: float = pow(output_fraction, 3.0) * max_heat_input * engine_load
-	var cooling_multiplier: float = _region().cooling_multiplier * _weather().cooling_multiplier
+	heat_input *= PowerupManager.multiplier(&"heat_multiplier")
+	var cooling_multiplier: float = (
+			_region().cooling_multiplier
+			* _weather().cooling_multiplier
+			* PowerupManager.multiplier(&"cooling_multiplier")
+	)
 	var cooling: float = cooling_rate * cooling_multiplier * heat / MAX_HEAT
 	heat = clampf(heat + (heat_input - cooling) * delta, 0.0, MAX_HEAT)
 
@@ -179,6 +194,7 @@ func _update_damage(delta: float) -> void:
 		return
 	var strain: float = (throttle / MAX_THROTTLE) * (brake / MAX_BRAKE)
 	var damage_input: float = fighting_brake_damage_rate * strain * delta
+	damage_input *= PowerupManager.multiplier(&"damage_multiplier")
 	engine_damage = minf(engine_damage + damage_input, MAX_DAMAGE)
 
 

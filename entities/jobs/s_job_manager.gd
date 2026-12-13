@@ -52,11 +52,23 @@ func accept(job: Job) -> bool:
 	if not can_accept(job) or not town or not town.jobs.has(job):
 		return false
 	town.jobs.erase(job)
-	job.time_left = job.time_limit
+	job.time_left = allowed_time(job)
 	active_jobs.append(job)
 	_refresh_weight()
 	changed.emit()
 	return true
+
+
+func payout(job: Job) -> int:
+	return roundi(job.reward * PowerupManager.multiplier(&"reward_multiplier"))
+
+
+func fine(job: Job) -> int:
+	return roundi(job.reward * FAILURE_FINE * PowerupManager.multiplier(&"fine_multiplier"))
+
+
+func allowed_time(job: Job) -> float:
+	return job.time_limit * PowerupManager.multiplier(&"time_limit_multiplier")
 
 
 func _on_town_arrived(town: Town) -> void:
@@ -75,7 +87,7 @@ func _on_town_arrived(town: Town) -> void:
 
 func _complete(job: Job) -> void:
 	active_jobs.erase(job)
-	money += job.reward
+	money += payout(job)
 	_refresh_weight()
 	job_completed.emit(job)
 	changed.emit()
@@ -83,7 +95,7 @@ func _complete(job: Job) -> void:
 
 func _fail(job: Job) -> void:
 	active_jobs.erase(job)
-	money = maxi(money - roundi(job.reward * FAILURE_FINE), 0)
+	money = maxi(money - fine(job), 0)
 	_refresh_weight()
 	job_failed.emit(job)
 	changed.emit()
