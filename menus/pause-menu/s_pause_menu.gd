@@ -5,9 +5,13 @@ func _init() -> void:
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("open_pause_menu"):
-		if visible:
+		_on_resume_button_pressed()
+
+
+func _on_resume_button_pressed() -> void:
+	if visible:
 			hide()
 			get_tree().paused = false
-		else:
-			get_tree().paused = true
-			show()
+	else:
+		get_tree().paused = true
+		show()

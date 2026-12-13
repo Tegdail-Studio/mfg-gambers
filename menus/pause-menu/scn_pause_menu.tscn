@@ -49,12 +49,19 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="MainMenuButton" type="Button" parent="PrimaryPage/VBoxContainer" unique_id=1537230250]
+visible = false
 layout_mode = 2
 text = "Main Menu"
 script = ExtResource("3_w50vx")
 main_menu = ExtResource("4_wv0xb")
 
+[node name="ResumeButton" type="Button" parent="PrimaryPage/VBoxContainer" unique_id=1857570745]
+layout_mode = 2
+text = "Resume"
+
 [node name="QuitButton" type="Button" parent="PrimaryPage/VBoxContainer" unique_id=1636259659]
 layout_mode = 2
 text = "Quit"
 script = ExtResource("5_w50vx")
+
+[connection signal="pressed" from="PrimaryPage/VBoxContainer/ResumeButton" to="." method="_on_resume_button_pressed"]
