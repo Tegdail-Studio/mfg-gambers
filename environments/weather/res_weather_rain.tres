@@ -1,6 +1,6 @@
-[gd_resource type="Resource" script_class="Weather" format=3]
+[gd_resource type="Resource" script_class="Weather" format=3 uid="uid://d0lsmma18r8k"]
 
-[ext_resource type="Script" path="res://environments/weather/s_weather.gd" id="1_weather"]
+[ext_resource type="Script" uid="uid://cne7mjpj7e4pf" path="res://environments/weather/s_weather.gd" id="1_weather"]
 [ext_resource type="PackedScene" uid="uid://c5x3e41g1a0uk" path="res://environments/weather/scn_rain.tscn" id="2_effect"]
 
 [resource]

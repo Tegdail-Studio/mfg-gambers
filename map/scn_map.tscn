@@ -33,21 +33,37 @@ tile_set = SubResource("TileSet_m8ub5")
 [node name="RouteDrawer" type="Node2D" parent="." unique_id=879106346]
 script = ExtResource("3_5ilbb")
 
-[node name="Penistone" parent="." unique_id=2139377754 node_paths=PackedStringArray("connections") instance=ExtResource("3_v4r0f")]
-position = Vector2(567, 447)
-connections = [NodePath("../Cockstone"), NodePath("../Willystone")]
-
-[node name="Cockstone" parent="." unique_id=506602824 node_paths=PackedStringArray("connections") instance=ExtResource("3_v4r0f")]
-position = Vector2(1347, 436)
-connections = [NodePath("../Penistone"), NodePath("../Willystone"), NodePath("../Dickstone")]
-
-[node name="Dickstone" parent="." unique_id=415529505 node_paths=PackedStringArray("connections") instance=ExtResource("3_v4r0f")]
+[node name="San Rafael" parent="." unique_id=415529505 node_paths=PackedStringArray("connections") instance=ExtResource("3_v4r0f")]
 position = Vector2(1679, 547)
-connections = [NodePath("../Cockstone")]
+connections = [NodePath("../Conville"), NodePath("../Gallyston")]
 
-[node name="Willystone" parent="." unique_id=1675219204 node_paths=PackedStringArray("connections") instance=ExtResource("3_v4r0f")]
-position = Vector2(577, 115)
-connections = [NodePath("../Cockstone"), NodePath("../Penistone")]
+[node name="Conville" parent="." unique_id=506602824 node_paths=PackedStringArray("connections") instance=ExtResource("3_v4r0f")]
+position = Vector2(1426, 244)
+connections = [NodePath("../Jamestown"), NodePath("../White Creek"), NodePath("../San Rafael"), NodePath("../Gallyston"), NodePath("../New Gont"), NodePath("../Davestown")]
+
+[node name="White Creek" parent="." unique_id=1675219204 node_paths=PackedStringArray("connections") instance=ExtResource("3_v4r0f")]
+position = Vector2(463, 65)
+connections = [NodePath("../Conville"), NodePath("../Jamestown"), NodePath("../Davestown"), NodePath("../New Gont")]
+
+[node name="Jamestown" parent="." unique_id=2139377754 node_paths=PackedStringArray("connections") instance=ExtResource("3_v4r0f")]
+position = Vector2(443, 566)
+connections = [NodePath("../Conville"), NodePath("../White Creek"), NodePath("../Davestown")]
+
+[node name="New Gont" parent="." unique_id=1934688079 node_paths=PackedStringArray("connections") instance=ExtResource("3_v4r0f")]
+position = Vector2(1022, 737)
+connections = [NodePath("../Conville"), NodePath("../White Creek"), NodePath("../Lesterston")]
+
+[node name="Gallyston" parent="." unique_id=870992092 node_paths=PackedStringArray("connections") instance=ExtResource("3_v4r0f")]
+position = Vector2(1604, 960)
+connections = [NodePath("../Conville"), NodePath("../San Rafael"), NodePath("../Lesterston")]
+
+[node name="Lesterston" parent="." unique_id=1884858289 node_paths=PackedStringArray("connections") instance=ExtResource("3_v4r0f")]
+position = Vector2(1330, 789)
+connections = [NodePath("../Gallyston"), NodePath("../New Gont")]
+
+[node name="Davestown" parent="." unique_id=171596289 node_paths=PackedStringArray("connections") instance=ExtResource("3_v4r0f")]
+position = Vector2(954, 317)
+connections = [NodePath("../Conville"), NodePath("../White Creek"), NodePath("../Jamestown")]
 
 [node name="Train" type="Sprite2D" parent="." unique_id=1739042801]
 scale = Vector2(2, 2)
