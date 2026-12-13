@@ -11,6 +11,11 @@ func _ready() -> void:
 	for node in siblings:
 		if node.has_method("is_city"):
 			cities.append(node)
+	
+	if not Engine.is_editor_hint():
+		DataManager.data.cities = cities
+		if DataManager.data.current_route.size() < 2:
+			DataManager.data.current_route = [$"../Jamestown", $"../New Gont"]
 
 
 func _draw() -> void:

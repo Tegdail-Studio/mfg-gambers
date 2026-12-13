@@ -13,7 +13,9 @@ config_version=5
 config/name="mfg-gambers"
 run/main_scene="uid://1uqwkebfbb20"
 config/features=PackedStringArray("4.7", "GL Compatibility")
-config/icon="res://icon.svg"
+boot_splash/image="uid://bo3yolfywgmvk"
+config/icon="uid://ce1qbe50dsji5"
+boot_splash/minimum_display_time=1500
 
 [autoload]
 

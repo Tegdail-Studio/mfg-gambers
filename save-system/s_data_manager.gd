@@ -6,6 +6,10 @@ extends Node
 var data := DataContainer.new()
 
 
+func _init() -> void:
+	load_game()
+
+
 func save_game() -> void: ## Saves the game.
 	var file := FileAccess.open("user://save.penis", FileAccess.WRITE)
 	for node in get_tree().get_nodes_in_group("save"):
