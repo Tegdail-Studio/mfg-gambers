@@ -1,10 +1,28 @@
 [gd_scene format=3 uid="uid://cjtl0heqxr0d5"]
 
 [ext_resource type="Script" uid="uid://csurgsmcmct7r" path="res://map/s_label.gd" id="1_4tey2"]
+[ext_resource type="Script" uid="uid://bpiov1cwoteau" path="res://map/s_city.gd" id="1_vpkpi"]
 
-[node name="City" type="Node2D" unique_id=1586965536]
+[sub_resource type="Gradient" id="Gradient_1omja"]
+offsets = PackedFloat32Array(0.35119048, 0.38690478, 0.45238096)
+colors = PackedColorArray(0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_5l82v"]
+gradient = SubResource("Gradient_1omja")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+metadata/_snap_enabled = true
+
+[node name="City" type="Node2D" unique_id=2139377754]
+script = ExtResource("1_vpkpi")
+metadata/_custom_type_script = "uid://bpiov1cwoteau"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1496939475]
+texture = SubResource("GradientTexture2D_5l82v")
 
 [node name="Label" type="Label" parent="." unique_id=601332908]
-offset_right = 40.0
-offset_bottom = 23.0
+offset_left = 11.0
+offset_top = 10.0
+offset_right = 51.0
+offset_bottom = 33.0
 script = ExtResource("1_4tey2")
