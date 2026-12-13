@@ -33,10 +33,12 @@ position = Vector2(0, -18)
 [node name="CharacterBody2D" parent="." unique_id=1005842835 instance=ExtResource("2_kjrt6")]
 
 [node name="RegionDebugMenu" parent="." unique_id=1035204889 instance=ExtResource("6_debug")]
+visible = false
 
 [node name="WeatherEffects" parent="." unique_id=1445700348 instance=ExtResource("7_weather")]
 
 [node name="WeatherDebugMenu" parent="." unique_id=1524917419 instance=ExtResource("8_weather_debug")]
+visible = false
 
 [node name="Blackjack" parent="." unique_id=1869976515 instance=ExtResource("9_blackjack")]
 
@@ -53,9 +55,9 @@ train = NodePath("../CharacterBody2D")
 [node name="JobBoard" parent="." unique_id=1500008790 node_paths=PackedStringArray("train") instance=ExtResource("14_jobs")]
 train = NodePath("../CharacterBody2D")
 
-[node name="DayBanner" parent="." instance=ExtResource("15_day_banner")]
+[node name="DayBanner" parent="." unique_id=279044346 instance=ExtResource("15_day_banner")]
 
-[node name="Map" parent="." instance=ExtResource("16_map")]
+[node name="Map" parent="." unique_id=1625566762 instance=ExtResource("16_map")]
 visible = false
 
-[node name="DayClock" parent="." instance=ExtResource("17_day_clock")]
+[node name="DayClock" parent="." unique_id=391727530 instance=ExtResource("17_day_clock")]
