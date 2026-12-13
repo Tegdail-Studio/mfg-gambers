@@ -6,10 +6,8 @@ signal round_finished(result: Result)
 enum Result { WIN, LOSE, PUSH }
 
 const CARD_SHEET: Texture2D = preload("res://entities/gambling/ss_cards.png")
-const SHEET_COLUMNS: Array[int] = [18, 93, 166, 239, 312, 386, 459, 532, 605, 679, 752, 826, 899]
-const SHEET_ROWS: Array[int] = [19, 127, 234, 340]
-const SHEET_CARD_SIZE := Vector2(64, 90)
-const CARD_DISPLAY_SIZE := Vector2(128, 180)
+const SHEET_CARD_SIZE := Vector2(64, 96)
+const CARD_DISPLAY_SIZE := Vector2(128, 192)
 const DEAL_DELAY: float = 0.35
 const DEALER_STANDS_ON: int = 17
 
@@ -203,12 +201,12 @@ func _make_card_view(card: int, face_up: bool) -> Control:
 	if face_up:
 		var atlas := AtlasTexture.new()
 		atlas.atlas = CARD_SHEET
-		atlas.region = Rect2(Vector2(SHEET_COLUMNS[_rank(card)], SHEET_ROWS[_suit(card)]), SHEET_CARD_SIZE)
+		atlas.region = Rect2(Vector2(_rank(card), _suit(card)) * SHEET_CARD_SIZE, SHEET_CARD_SIZE)
 		var rect := TextureRect.new()
 		rect.texture = atlas
 		rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		rect.stretch_mode = TextureRect.STRETCH_SCALE
-		rect.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+		rect.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 		view = rect
 	else:
 		var back := Panel.new()
@@ -225,12 +223,10 @@ func _make_card_view(card: int, face_up: bool) -> Control:
 	return view
 
 
-# Rank index: 0 = Ace, 1..9 = 2..10, 10 = Jack, 11 = Queen, 12 = King.
 func _rank(card: int) -> int:
 	return card % 13
 
 
-# Suit index: 0 = diamonds, 1 = clubs, 2 = hearts, 3 = spades.
 @warning_ignore("integer_division")
 func _suit(card: int) -> int:
 	return card / 13
