@@ -6,3 +6,5 @@ class_name DataContainer
 var test_var: Vector2
 var other_var: String
 var penis: String
+var current_weather: Weather
+var current_region: Region

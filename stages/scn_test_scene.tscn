@@ -22,7 +22,7 @@
 [node name="RegionGround" parent="." unique_id=505941279 instance=ExtResource("5_ground")]
 position = Vector2(0, 3)
 
-[node name="BackgroundProps" parent="." instance=ExtResource("12_props")]
+[node name="BackgroundProps" parent="." unique_id=467743833 instance=ExtResource("12_props")]
 
 [node name="Tracks" parent="." unique_id=208951331 instance=ExtResource("4_tracks")]
 position = Vector2(0, -18)
@@ -43,8 +43,9 @@ position = Vector2(0, -18)
 train = NodePath("../CharacterBody2D")
 
 [node name="PauseMenu" parent="." unique_id=1244448351 instance=ExtResource("11_aai5o")]
-[node name="TownBanner" parent="." node_paths=PackedStringArray("train") instance=ExtResource("13_banner")]
+
+[node name="TownBanner" parent="." unique_id=61747445 node_paths=PackedStringArray("train") instance=ExtResource("13_banner")]
 train = NodePath("../CharacterBody2D")
 
-[node name="JobBoard" parent="." node_paths=PackedStringArray("train") instance=ExtResource("14_jobs")]
+[node name="JobBoard" parent="." unique_id=706290882 node_paths=PackedStringArray("train") instance=ExtResource("14_jobs")]
 train = NodePath("../CharacterBody2D")
