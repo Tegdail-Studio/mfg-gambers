@@ -50,7 +50,16 @@ func build_network(cities: Array[City]) -> void:
 				_link(_town_by_city[city], _town_by_city[connection])
 	train_x = FIRST_STOP_X
 	if not towns.is_empty():
-		stops.append(Stop.new(towns.pick_random(), FIRST_STOP_X))
+		var start: Town = towns.pick_random()
+		var connected: Array[Town] = []
+		for town in towns:
+			if not town.connections.is_empty():
+				connected.append(town)
+		if not connected.is_empty():
+			start = connected.pick_random()
+		stops.append(Stop.new(start, FIRST_STOP_X))
+		if not start.connections.is_empty():
+			set_destination(start.connections.pick_random())
 	_save_day_state()
 	route_changed.emit()
 
