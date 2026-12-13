@@ -27,6 +27,8 @@ var _flash_time: float = 0.0
 @onready var _conditions_label: Label = %ConditionsLabel
 @onready var _damage_label: Label = %DamageLabel
 @onready var _warning_label: Label = %WarningLabel
+@onready var _day_label: Label = %DayLabel
+@onready var _reverse_button: Button = %ReverseButton
 
 
 func _ready() -> void:
@@ -40,6 +42,13 @@ func _ready() -> void:
 	_brake_slider.value = train.brake
 	_brake_slider.value_changed.connect(train.set_brake)
 	train.exploded.connect(_on_train_exploded)
+	_reverse_button.pressed.connect(train.toggle_reverse)
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("reverse"):
+		train.toggle_reverse()
+		get_viewport().set_input_as_handled()
 
 
 func _process(delta: float) -> void:
@@ -48,12 +57,16 @@ func _process(delta: float) -> void:
 	_throttle_fill.bg_color = _heat_color(train.throttle / Train.MAX_THROTTLE)
 	_brake_label.text = "%.1f" % train.brake
 	_output_label.text = "Engine %.1f / %d" % [train.engine_output, Train.MAX_THROTTLE]
-	_speed_label.text = "%d km/h" % roundi(train.velocity.x * SPEED_TO_KMH)
+	_speed_label.text = "%d km/h" % roundi(train.speed() * SPEED_TO_KMH)
+	_day_label.text = "Day %d  %s" % [DayManager.day, DayManager.clock_text()]
+	_reverse_button.text = "Reverser: %s" % ("REV" if train.reversed else "FWD")
+	_reverse_button.disabled = not train.can_reverse()
 	_heat_bar.value = train.heat
 	_heat_fill.bg_color = _heat_color(train.heat / Train.MAX_HEAT)
 	_damage_label.text = "Damage: %d%%" % floori(train.engine_damage / Train.MAX_DAMAGE * 100.0)
-	_grade_label.text = "Track: %s" % _describe_grade(train.grade)
-	var ahead_grade: float = train.grade_at(train.global_position.x + GRADE_LOOKAHEAD)
+	_grade_label.text = "Track: %s" % _describe_grade(train.grade * train.direction())
+	var ahead_x: float = train.global_position.x + GRADE_LOOKAHEAD * train.direction()
+	var ahead_grade: float = train.grade_at(ahead_x) * train.direction()
 	_ahead_label.text = "Ahead: %s" % _describe_grade(ahead_grade)
 	_conditions_label.text = "%s, %s" % [
 		RegionManager.current_region.display_name,

@@ -64,6 +64,15 @@ func next_town_after(x: float) -> Town:
 	return town
 
 
+func previous_town_before(x: float) -> Town:
+	var result: Town = null
+	var index: int = 0
+	while get_town(index).position_x + STOP_RANGE < x:
+		result = get_town(index)
+		index += 1
+	return result
+
+
 func towns_between(left: float, right: float) -> Array[Town]:
 	var result: Array[Town] = []
 	var index: int = 0

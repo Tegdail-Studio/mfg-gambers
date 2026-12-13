@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Powerup" format=3]
+
+[ext_resource type="Script" path="res://entities/powerups/s_powerup.gd" id="1_powerup"]
+
+[resource]
+script = ExtResource("1_powerup")
+display_name = "Cursed Caboose"
+description = "20% less pay, 20% less pulling power."
+reward_multiplier = 0.8
+traction_multiplier = 0.8

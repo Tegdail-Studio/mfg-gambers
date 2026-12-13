@@ -9,11 +9,16 @@ func _ready() -> void:
 
 
 func _refresh() -> void:
-	_label.text = "Powerups: %s\nDebuffs: %s" % [
+	_label.text = "Powerups:\n%s\nDebuffs:\n%s" % [
 		_format_list(PowerupManager.powerups),
 		_format_list(PowerupManager.debuffs),
 	]
 
 
-func _format_list(items: Array[String]) -> String:
-	return "None" if items.is_empty() else ", ".join(items)
+func _format_list(items: Array[Powerup]) -> String:
+	if items.is_empty():
+		return "  None"
+	var lines: PackedStringArray = []
+	for item in items:
+		lines.append("  %s: %s" % [item.display_name, item.description])
+	return "\n".join(lines)

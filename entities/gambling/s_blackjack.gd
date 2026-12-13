@@ -6,10 +6,8 @@ signal round_finished(result: Result)
 enum Result { WIN, LOSE, PUSH }
 
 const CARD_SHEET: Texture2D = preload("res://entities/gambling/ss_cards.png")
-const SHEET_COLUMNS: Array[int] = [18, 93, 166, 239, 312, 386, 459, 532, 605, 679, 752, 826, 899]
-const SHEET_ROWS: Array[int] = [19, 127, 234, 340]
-const SHEET_CARD_SIZE := Vector2(64, 90)
-const CARD_DISPLAY_SIZE := Vector2(128, 180)
+const SHEET_CARD_SIZE := Vector2(64, 96)
+const CARD_DISPLAY_SIZE := Vector2(128, 192)
 const DEAL_DELAY: float = 0.35
 const DEALER_STANDS_ON: int = 17
 
@@ -46,8 +44,19 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func open() -> void:
 	_clear_table()
-	_result_label.text = "Win a hand, win a powerup. Lose, and lose one."
-	_set_buttons(true, false, false, true)
+	var town: Town = TownManager.current_town
+	if not town:
+		_result_label.text = "No tables out here. Stop at a town to gamble."
+	elif town.gambled_today():
+		_result_label.text = (
+				"You've already played in %s today. Come back tomorrow or try the next town."
+				% town.display_name
+		)
+	else:
+		_result_label.text = (
+				"One hand per town each day. Win, and win a powerup. Lose, and lose one."
+		)
+	_set_buttons(_can_deal(), false, false, true)
 	show()
 	get_tree().paused = true
 
@@ -60,6 +69,9 @@ func close() -> void:
 
 
 func _deal() -> void:
+	if not _can_deal():
+		return
+	TownManager.current_town.gambled_day = DayManager.day
 	_busy = true
 	_clear_table()
 	_result_label.text = ""
@@ -77,7 +89,7 @@ func _deal() -> void:
 	if player_natural or dealer_natural:
 		_reveal_hole_card()
 		if player_natural and dealer_natural:
-			_finish(Result.PUSH, "Both blackjack. Push.")
+			_finish_tie("Both blackjack.")
 		elif player_natural:
 			_finish(Result.WIN, "Blackjack! You win.")
 		else:
@@ -121,25 +133,41 @@ func _stand() -> void:
 	elif player_total < dealer_total:
 		_finish(Result.LOSE, "%d beats %d. You lose." % [dealer_total, player_total])
 	else:
-		_finish(Result.PUSH, "Both %d. Push." % player_total)
+		_finish_tie("Both %d." % player_total)
 
 
 func _finish(result: Result, message: String) -> void:
 	_result_label.text = message + _apply_stakes(result)
 	_update_labels()
 	_busy = false
-	_set_buttons(true, false, false, true)
+	_set_buttons(false, false, false, true)
 	round_finished.emit(result)
+
+
+func _finish_tie(message: String) -> void:
+	var wins_ties: bool = PowerupManager.has_effect(&"wins_ties")
+	var loses_ties: bool = PowerupManager.has_effect(&"loses_ties")
+	if wins_ties and not loses_ties:
+		_finish(Result.WIN, message + " Loaded dice! You win.")
+	elif loses_ties and not wins_ties:
+		_finish(Result.LOSE, message + " Black cat! Dealer wins.")
+	else:
+		_finish(Result.PUSH, message + " Push.")
+
+
+func _can_deal() -> bool:
+	var town: Town = TownManager.current_town
+	return town != null and not town.gambled_today()
 
 
 func _apply_stakes(result: Result) -> String:
 	match result:
 		Result.WIN:
-			return "\nGained %s." % PowerupManager.grant_powerup()
+			return "\nGained %s." % PowerupManager.grant_powerup().display_name
 		Result.LOSE:
 			if PowerupManager.powerups.is_empty():
-				return "\nNo powerups to lose. Cursed with %s." % PowerupManager.grant_debuff()
-			return "\nLost %s." % PowerupManager.lose_random_powerup()
+				return "\nNo powerups to lose. Cursed with %s." % PowerupManager.grant_debuff().display_name
+			return "\nLost %s." % PowerupManager.lose_random_powerup().display_name
 	return ""
 
 
@@ -203,12 +231,12 @@ func _make_card_view(card: int, face_up: bool) -> Control:
 	if face_up:
 		var atlas := AtlasTexture.new()
 		atlas.atlas = CARD_SHEET
-		atlas.region = Rect2(Vector2(SHEET_COLUMNS[_rank(card)], SHEET_ROWS[_suit(card)]), SHEET_CARD_SIZE)
+		atlas.region = Rect2(Vector2(_rank(card), _suit(card)) * SHEET_CARD_SIZE, SHEET_CARD_SIZE)
 		var rect := TextureRect.new()
 		rect.texture = atlas
 		rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		rect.stretch_mode = TextureRect.STRETCH_SCALE
-		rect.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+		rect.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 		view = rect
 	else:
 		var back := Panel.new()
@@ -225,12 +253,10 @@ func _make_card_view(card: int, face_up: bool) -> Control:
 	return view
 
 
-# Rank index: 0 = Ace, 1..9 = 2..10, 10 = Jack, 11 = Queen, 12 = King.
 func _rank(card: int) -> int:
 	return card % 13
 
 
-# Suit index: 0 = diamonds, 1 = clubs, 2 = hearts, 3 = spades.
 @warning_ignore("integer_division")
 func _suit(card: int) -> int:
 	return card / 13

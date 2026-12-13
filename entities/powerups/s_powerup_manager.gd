@@ -2,43 +2,58 @@ extends Node
 
 signal changed
 
-const POWERUP_POOL: Array[String] = [
-	# All placeholders
-	"Lucky Horseshoe",
-	"Greased Rails",
-	"Extra Coal",
-	"Steel Plating",
-	"Golden Whistle",
-	"Loaded Dice",
+var powerup_pool: Array[Powerup] = [
+	preload("res://entities/powerups/res_powerup_lucky_horseshoe.tres"),
+	preload("res://entities/powerups/res_powerup_greased_rails.tres"),
+	preload("res://entities/powerups/res_powerup_extra_coal.tres"),
+	preload("res://entities/powerups/res_powerup_steel_plating.tres"),
+	preload("res://entities/powerups/res_powerup_golden_whistle.tres"),
+	preload("res://entities/powerups/res_powerup_loaded_dice.tres"),
+	preload("res://entities/powerups/res_powerup_sand_box.tres"),
+	preload("res://entities/powerups/res_powerup_water_tank.tres"),
+	preload("res://entities/powerups/res_powerup_air_brakes.tres"),
 ]
-const DEBUFF_POOL: Array[String] = [
-	# All placeholders
-	"Rusty Wheels",
-	"Leaky Boiler",
-	"Loose Bolts",
-	"Black Cat",
-	"Cursed Caboose",
+var debuff_pool: Array[Powerup] = [
+	preload("res://entities/powerups/res_debuff_rusty_wheels.tres"),
+	preload("res://entities/powerups/res_debuff_leaky_boiler.tres"),
+	preload("res://entities/powerups/res_debuff_loose_bolts.tres"),
+	preload("res://entities/powerups/res_debuff_black_cat.tres"),
+	preload("res://entities/powerups/res_debuff_cursed_caboose.tres"),
+	preload("res://entities/powerups/res_debuff_worn_brakes.tres"),
 ]
+var powerups: Array[Powerup] = []
+var debuffs: Array[Powerup] = []
 
-var powerups: Array[String] = []
-var debuffs: Array[String] = []
 
-
-func grant_powerup() -> String:
-	var powerup: String = POWERUP_POOL.pick_random()
+func grant_powerup() -> Powerup:
+	var powerup: Powerup = powerup_pool.pick_random()
 	powerups.append(powerup)
 	changed.emit()
 	return powerup
 
 
-func lose_random_powerup() -> String:
-	var powerup: String = powerups.pop_at(randi() % powerups.size())
+func lose_random_powerup() -> Powerup:
+	var powerup: Powerup = powerups.pop_at(randi() % powerups.size())
 	changed.emit()
 	return powerup
 
 
-func grant_debuff() -> String:
-	var debuff: String = DEBUFF_POOL.pick_random()
+func grant_debuff() -> Powerup:
+	var debuff: Powerup = debuff_pool.pick_random()
 	debuffs.append(debuff)
 	changed.emit()
 	return debuff
+
+
+func multiplier(stat: StringName) -> float:
+	var total: float = 1.0
+	for effect in powerups + debuffs:
+		total *= effect.get(stat)
+	return total
+
+
+func has_effect(flag: StringName) -> bool:
+	for effect in powerups + debuffs:
+		if effect.get(flag):
+			return true
+	return false
