@@ -23,6 +23,7 @@ var _message_time: float = 0.0
 
 func _ready() -> void:
 	JobManager.changed.connect(_refresh)
+	PowerupManager.changed.connect(_refresh)
 	JobManager.job_completed.connect(_on_job_completed)
 	JobManager.job_failed.connect(_on_job_failed)
 	TownManager.arrived.connect(_on_town_changed)
@@ -59,10 +60,16 @@ func _update_stop() -> void:
 		_stop_label.text = "Stopped at %s" % town.display_name
 		return
 	var x: float = train.global_position.x
-	var next: Town = TownManager.next_town_after(x)
+	var next: Town = (
+			TownManager.previous_town_before(x) if train.reversed
+			else TownManager.next_town_after(x)
+	)
+	if not next:
+		_stop_label.text = "No stops behind you"
+		return
 	_stop_label.text = "Next stop: %s in %.2f km" % [
 		next.display_name,
-		TownManager.distance_km(x, next.position_x),
+		absf(TownManager.distance_km(x, next.position_x)),
 	]
 
 
@@ -110,8 +117,8 @@ func _make_offer_row(job: Job) -> HBoxContainer:
 		job.cargo,
 		job.weight,
 		job.destination.display_name,
-		job.reward,
-		_format_time(job.time_limit),
+		JobManager.payout(job),
+		_format_time(JobManager.allowed_time(job)),
 		job.distance_km,
 	]
 	row.add_child(label)
@@ -129,7 +136,7 @@ func _describe_active(job: Job) -> String:
 		job.cargo,
 		job.weight,
 		job.destination.display_name,
-		job.reward,
+		JobManager.payout(job),
 		_format_time(job.time_left),
 	]
 
@@ -154,7 +161,7 @@ func _on_job_completed(job: Job) -> void:
 	_show_message("Delivered %s to %s: +$%d" % [
 		job.cargo,
 		job.destination.display_name,
-		job.reward,
+		JobManager.payout(job),
 	], GOOD_COLOR)
 
 
@@ -162,5 +169,5 @@ func _on_job_failed(job: Job) -> void:
 	_show_message("Missed %s delivery to %s. Fined $%d" % [
 		job.cargo,
 		job.destination.display_name,
-		roundi(job.reward * JobManager.FAILURE_FINE),
+		JobManager.fine(job),
 	], BAD_COLOR)

@@ -2,11 +2,13 @@ class_name Train
 extends CharacterBody2D
 
 signal exploded
+signal reversed_changed
 
 const MAX_THROTTLE: float = 11.0
 const MAX_BRAKE: float = 10.0
 const MAX_DAMAGE: float = 100.0
 const MAX_HEAT: float = 100.0
+const REVERSE_MAX_SPEED: float = 5.0
 const WRECK_COLOR := Color(0.22, 0.19, 0.17)
 
 @export_group("Traction")
@@ -57,6 +59,7 @@ var heat: float = 0.0
 var grade: float = 0.0
 var wheel_slipping: bool = false
 var is_exploded: bool = false
+var reversed: bool = false
 
 var _grade_amplitude: float = 0.0
 var _neutral_region := Region.new()
@@ -84,7 +87,7 @@ func _physics_process(delta: float) -> void:
 	_update_damage(delta)
 	move_and_slide()
 	_camera.rotation = atan(grade) * tilt_scale
-	_sprite.speed_scale = clampf(velocity.x / 400.0, 0.0, 3.0)
+	_sprite.speed_scale = clampf(velocity.x / 400.0, -3.0, 3.0)
 	_update_brake_sparks()
 	_update_shake(delta)
 
@@ -101,14 +104,34 @@ func set_brake(value: float) -> void:
 	brake = clampf(value, 0.0, MAX_BRAKE)
 
 
+func direction() -> float:
+	return -1.0 if reversed else 1.0
+
+
+func speed() -> float:
+	return velocity.x * direction()
+
+
+func can_reverse() -> bool:
+	return not is_exploded and absf(velocity.x) <= REVERSE_MAX_SPEED
+
+
+func toggle_reverse() -> void:
+	if not can_reverse():
+		return
+	reversed = not reversed
+	velocity.x = 0.0
+	reversed_changed.emit()
+
+
 func grade_at(x: float) -> float:
 	var phase: float = x / hill_length
 	return _grade_amplitude * (sin(phase) * 0.65 + sin(phase * 2.7 + 1.3) * 0.35)
 
 
 func _update_brake_sparks() -> void:
-	_brake_sparks.emitting = brake > 0.0 and velocity.x > spark_min_speed
-	var intensity: float = inverse_lerp(spark_min_speed, spark_full_speed, velocity.x)
+	_brake_sparks.emitting = brake > 0.0 and speed() > spark_min_speed
+	var intensity: float = inverse_lerp(spark_min_speed, spark_full_speed, speed())
 	intensity *= brake / MAX_BRAKE
 	_brake_sparks.speed_scale = lerpf(0.7, 1.4, clampf(intensity, 0.0, 1.0))
 
@@ -123,29 +146,44 @@ func _update_speed(delta: float) -> void:
 	var weather: Weather = _weather()
 	var region: Region = _region()
 	var adhesion: float = base_adhesion * weather.adhesion_multiplier * region.adhesion_multiplier
+	adhesion *= PowerupManager.multiplier(&"adhesion_multiplier")
 	var mass: float = 1.0 + JobManager.cargo_weight * cargo_mass_factor
 	var traction: float = engine_output / MAX_THROTTLE * max_tractive_accel / mass
+	traction *= PowerupManager.multiplier(&"traction_multiplier")
 	wheel_slipping = traction > adhesion
 	if wheel_slipping:
 		traction = adhesion * slip_grip
 
-	var speed: float = velocity.x
-	var drag_force: float = drag * weather.drag_multiplier * speed
-	var rolling_multiplier: float = (
-			weather.rolling_resistance_multiplier * region.rolling_resistance_multiplier
+	var forward_speed: float = speed()
+	var drag_multiplier: float = (
+			weather.drag_multiplier * PowerupManager.multiplier(&"drag_multiplier")
 	)
-	var accel: float = traction - drag_force - gravity_accel * grade
-	if speed > 0.0:
+	var drag_force: float = drag * drag_multiplier * forward_speed
+	var rolling_multiplier: float = (
+			weather.rolling_resistance_multiplier
+			* region.rolling_resistance_multiplier
+			* PowerupManager.multiplier(&"rolling_resistance_multiplier")
+	)
+	var brake_multiplier: float = (
+			weather.brake_multiplier * PowerupManager.multiplier(&"brake_multiplier")
+	)
+	var accel: float = traction - drag_force - gravity_accel * grade * direction()
+	if forward_speed > 0.0:
 		accel -= rolling_resistance * rolling_multiplier
-		accel -= brake_decel * brake / MAX_BRAKE * weather.brake_multiplier / mass
-	velocity.x = maxf(speed + accel * delta, 0.0)
+		accel -= brake_decel * brake / MAX_BRAKE * brake_multiplier / mass
+	velocity.x = maxf(forward_speed + accel * delta, 0.0) * direction()
 
 
 func _update_heat(delta: float) -> void:
 	var output_fraction: float = engine_output / MAX_THROTTLE
-	var engine_load: float = 1.0 + maxf(grade, 0.0) * uphill_heat_factor
+	var engine_load: float = 1.0 + maxf(grade * direction(), 0.0) * uphill_heat_factor
 	var heat_input: float = pow(output_fraction, 3.0) * max_heat_input * engine_load
-	var cooling_multiplier: float = _region().cooling_multiplier * _weather().cooling_multiplier
+	heat_input *= PowerupManager.multiplier(&"heat_multiplier")
+	var cooling_multiplier: float = (
+			_region().cooling_multiplier
+			* _weather().cooling_multiplier
+			* PowerupManager.multiplier(&"cooling_multiplier")
+	)
 	var cooling: float = cooling_rate * cooling_multiplier * heat / MAX_HEAT
 	heat = clampf(heat + (heat_input - cooling) * delta, 0.0, MAX_HEAT)
 
@@ -179,6 +217,7 @@ func _update_damage(delta: float) -> void:
 		return
 	var strain: float = (throttle / MAX_THROTTLE) * (brake / MAX_BRAKE)
 	var damage_input: float = fighting_brake_damage_rate * strain * delta
+	damage_input *= PowerupManager.multiplier(&"damage_multiplier")
 	engine_damage = minf(engine_damage + damage_input, MAX_DAMAGE)
 
 
