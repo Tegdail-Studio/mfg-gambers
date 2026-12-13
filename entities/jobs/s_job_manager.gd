@@ -87,7 +87,9 @@ func _on_town_arrived(town: Town) -> void:
 	if not town.stocked:
 		town.stocked = true
 		for i in OFFERS_PER_TOWN:
-			town.jobs.append(_create_job(town))
+			var job: Job = _create_job(town)
+			if job:
+				town.jobs.append(job)
 	changed.emit()
 
 
@@ -131,14 +133,16 @@ func _refresh_weight() -> void:
 
 
 func _create_job(origin: Town) -> Job:
+	var destinations: Array[Town] = TownManager.towns_within_hops(origin, MAX_HOPS)
+	if destinations.is_empty():
+		return null
 	var cargo: Dictionary = CARGO_TYPES.pick_random()
-	var hops: int = randi_range(1, MAX_HOPS)
 	var job := Job.new()
 	job.cargo = cargo["name"]
-	job.destination = TownManager.get_town(origin.index + hops)
+	job.destination = destinations.pick_random()
 	job.weight = snappedf(randf_range(cargo["min_weight"], cargo["max_weight"]), 0.5)
-	var distance: float = job.destination.position_x - origin.position_x
-	job.distance_km = TownManager.distance_km(origin.position_x, job.destination.position_x)
+	var distance: float = TownManager.path_length(TownManager.find_path(origin, job.destination))
+	job.distance_km = TownManager.to_km(distance)
 	job.reward = roundi(job.distance_km * cargo["pay_per_km"] * (1.0 + job.weight * 0.1))
 	job.time_limit = BASE_TIME + distance / PLANNING_SPEED * TIME_SLACK
 	return job

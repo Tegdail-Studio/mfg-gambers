@@ -45,7 +45,7 @@ func _town_in_range() -> Town:
 	if TownManager.current_town:
 		return TownManager.current_town
 	var x: float = train.global_position.x
-	var next: Town = TownManager.next_town_after(x)
-	if absf(next.position_x - x) <= TownManager.STOP_RANGE:
-		return next
+	var next: Stop = TownManager.next_stop_after(x)
+	if next and absf(next.position_x - x) <= TownManager.STOP_RANGE:
+		return next.town
 	return null

@@ -55,22 +55,38 @@ func _refresh() -> void:
 
 
 func _update_stop() -> void:
+	_stop_label.text = "%s\n%s" % [_describe_position(), _describe_destination()]
+
+
+func _describe_position() -> String:
 	var town: Town = TownManager.current_town
 	if town:
-		_stop_label.text = "Stopped at %s" % town.display_name
-		return
+		return "Stopped at %s" % town.display_name
 	var x: float = train.global_position.x
-	var next: Town = (
-			TownManager.previous_town_before(x) if train.reversed
-			else TownManager.next_town_after(x)
+	var next: Stop = (
+			TownManager.previous_stop_before(x) if train.reversed
+			else TownManager.next_stop_after(x)
 	)
 	if not next:
-		_stop_label.text = "No stops behind you"
-		return
-	_stop_label.text = "Next stop: %s in %.2f km" % [
-		next.display_name,
-		absf(TownManager.distance_km(x, next.position_x)),
+		return "No stops behind you" if train.reversed else "End of the line"
+	return "Next stop: %s in %.2f km" % [
+		next.town.display_name,
+		TownManager.to_km(absf(next.position_x - x)),
 	]
+
+
+func _describe_destination() -> String:
+	var destination: Town = TownManager.destination()
+	if not destination:
+		return "No destination - press %s to pick one" % _map_key()
+	return "Destination: %s" % destination.display_name
+
+
+func _map_key() -> String:
+	for event in InputMap.action_get_events(&"open_map"):
+		if event is InputEventKey:
+			return event.as_text_physical_keycode()
+	return "?"
 
 
 func _rebuild_active() -> void:

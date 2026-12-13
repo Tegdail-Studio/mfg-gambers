@@ -92,6 +92,7 @@ func _physics_process(delta: float) -> void:
 	_update_heat(delta)
 	_update_damage(delta)
 	move_and_slide()
+	_keep_on_track()
 	_camera.rotation = atan(grade) * tilt_scale
 	_sprite.speed_scale = clampf(velocity.x / 400.0, -3.0, 3.0)
 	_update_brake_sparks()
@@ -133,6 +134,14 @@ func toggle_reverse() -> void:
 func grade_at(x: float) -> float:
 	var phase: float = x / hill_length
 	return _grade_amplitude * (sin(phase) * 0.65 + sin(phase * 2.7 + 1.3) * 0.35)
+
+
+func _keep_on_track() -> void:
+	var track_x: float = TownManager.clamp_to_track(global_position.x)
+	if track_x == global_position.x:
+		return
+	global_position.x = track_x
+	velocity.x = 0.0
 
 
 func _update_brake_sparks() -> void:
