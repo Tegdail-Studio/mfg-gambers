@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://cjtl0heqxr0d5"]
+
+[ext_resource type="Script" uid="uid://csurgsmcmct7r" path="res://map/s_label.gd" id="1_4tey2"]
+
+[node name="City" type="Node2D" unique_id=1586965536]
+
+[node name="Label" type="Label" parent="." unique_id=601332908]
+offset_right = 40.0
+offset_bottom = 23.0
+script = ExtResource("1_4tey2")
