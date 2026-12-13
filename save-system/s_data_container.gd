@@ -9,4 +9,4 @@ var penis: String
 var current_weather: Weather
 var current_region: int
 var current_route: Array[City]
-var route_progress: int
+var route_progress: float

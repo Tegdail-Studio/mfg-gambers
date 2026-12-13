@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://csurgsmcmct7r" path="res://map/s_label.gd" id="1_4tey2"]
 [ext_resource type="Script" uid="uid://bpiov1cwoteau" path="res://map/s_city.gd" id="1_vpkpi"]
+[ext_resource type="Theme" uid="uid://duh4f2nf5hkaj" path="res://themes/res_theme_main.tres" id="2_p6i8g"]
 
 [sub_resource type="Gradient" id="Gradient_1omja"]
 offsets = PackedFloat32Array(0.35119048, 0.38690478, 0.45238096)
@@ -25,4 +26,7 @@ offset_left = 11.0
 offset_top = 10.0
 offset_right = 51.0
 offset_bottom = 33.0
+theme = ExtResource("2_p6i8g")
+theme_override_font_sizes/font_size = 32
+text = "City Name"
 script = ExtResource("1_4tey2")
