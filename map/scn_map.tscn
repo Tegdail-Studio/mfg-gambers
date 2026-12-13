@@ -2,6 +2,9 @@
 
 [ext_resource type="Texture2D" uid="uid://cv174vcsyeegc" path="res://map/ts_region_tiles.png" id="2_ahs7p"]
 [ext_resource type="Script" uid="uid://dieow88vgaeu4" path="res://map/s_route_drawer.gd" id="3_5ilbb"]
+[ext_resource type="PackedScene" uid="uid://cjtl0heqxr0d5" path="res://map/scn_city.tscn" id="3_v4r0f"]
+[ext_resource type="Texture2D" uid="uid://f1uej4msfan1" path="res://map/s_triangle.png" id="4_5ilbb"]
+[ext_resource type="Script" uid="uid://vpakmyqnw11h" path="res://map/s_train.gd" id="5_upmul"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_v4r0f"]
 texture = ExtResource("2_ahs7p")
@@ -29,3 +32,24 @@ tile_set = SubResource("TileSet_m8ub5")
 
 [node name="RouteDrawer" type="Node2D" parent="." unique_id=879106346]
 script = ExtResource("3_5ilbb")
+
+[node name="Penistone" parent="." unique_id=2139377754 node_paths=PackedStringArray("connections") instance=ExtResource("3_v4r0f")]
+position = Vector2(567, 447)
+connections = [NodePath("../Cockstone"), NodePath("../Willystone")]
+
+[node name="Cockstone" parent="." unique_id=506602824 node_paths=PackedStringArray("connections") instance=ExtResource("3_v4r0f")]
+position = Vector2(1347, 436)
+connections = [NodePath("../Penistone"), NodePath("../Willystone"), NodePath("../Dickstone")]
+
+[node name="Dickstone" parent="." unique_id=415529505 node_paths=PackedStringArray("connections") instance=ExtResource("3_v4r0f")]
+position = Vector2(1679, 547)
+connections = [NodePath("../Cockstone")]
+
+[node name="Willystone" parent="." unique_id=1675219204 node_paths=PackedStringArray("connections") instance=ExtResource("3_v4r0f")]
+position = Vector2(577, 115)
+connections = [NodePath("../Cockstone"), NodePath("../Penistone")]
+
+[node name="Train" type="Sprite2D" parent="." unique_id=1739042801]
+scale = Vector2(2, 2)
+texture = ExtResource("4_5ilbb")
+script = ExtResource("5_upmul")

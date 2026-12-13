@@ -1,6 +1,7 @@
-[gd_resource type="Theme" format=3]
+[gd_resource type="Theme" format=3 uid="uid://duh4f2nf5hkaj"]
 
-[ext_resource type="FontFile" path="res://fonts/vt323/f_vt323_regular.ttf" id="1_vt323"]
+[ext_resource type="FontFile" uid="uid://j87pq4bdlw0m" path="res://fonts/vt323/f_vt323_regular.ttf" id="1_vt323"]
 
 [resource]
 default_font = ExtResource("1_vt323")
+Button/font_sizes/font_size = 64

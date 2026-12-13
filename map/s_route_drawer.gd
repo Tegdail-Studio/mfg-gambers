@@ -1,6 +1,8 @@
 @tool
 extends Node2D
 
+@export_tool_button("Reprocess Routes", "Path2D") var recaprocess_routes := _ready
+
 var cities: Array[City]
 
 
