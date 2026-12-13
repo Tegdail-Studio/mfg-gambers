@@ -35,6 +35,10 @@ window/stretch/aspect="expand"
 
 save="These node's [method save] functions will be called when [method DataManager.save_game] is called."
 
+[gui]
+
+theme/custom="res://themes/res_theme_main.tres"
+
 [input]
 
 gamble={
