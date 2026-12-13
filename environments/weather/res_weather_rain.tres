@@ -2,6 +2,9 @@
 
 [ext_resource type="Script" uid="uid://cne7mjpj7e4pf" path="res://environments/weather/s_weather.gd" id="1_weather"]
 [ext_resource type="PackedScene" uid="uid://c5x3e41g1a0uk" path="res://environments/weather/scn_rain.tscn" id="2_effect"]
+[ext_resource type="Script" uid="uid://d1c0u6unif528" path="res://environments/regions/s_region.gd" id="10_region_script"]
+[ext_resource type="Resource" uid="uid://12labisagps1" path="res://environments/regions/region_plains.tres" id="11_plains"]
+[ext_resource type="Resource" uid="uid://bsyxi70mo65k" path="res://environments/regions/region_mountains.tres" id="11_mountains"]
 
 [resource]
 script = ExtResource("1_weather")
@@ -10,3 +13,4 @@ effect_scene = ExtResource("2_effect")
 adhesion_multiplier = 0.6
 brake_multiplier = 0.65
 cooling_multiplier = 1.25
+allowed_regions = Array[ExtResource("10_region_script")]([ExtResource("11_plains"), ExtResource("11_mountains")])

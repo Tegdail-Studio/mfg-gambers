@@ -15,6 +15,7 @@ var _tween: Tween
 func _ready() -> void:
 	_root.modulate.a = 0.0
 	DayManager.day_started.connect(_on_day_started)
+	DayManager.day_restarted.connect(_on_day_restarted)
 	_announce(DayManager.day, "All aboard")
 
 
@@ -37,3 +38,7 @@ func _announce(day: int, subtitle: String) -> void:
 
 func _on_day_started(day: int) -> void:
 	_announce(day, "The tables are open again")
+
+
+func _on_day_restarted(day: int) -> void:
+	_announce(day, "Take two")

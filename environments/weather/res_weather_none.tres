@@ -5,3 +5,4 @@
 [resource]
 script = ExtResource("1_weather")
 display_name = "None"
+weight = 0.8
