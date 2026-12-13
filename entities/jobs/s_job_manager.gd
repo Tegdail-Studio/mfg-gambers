@@ -26,9 +26,15 @@ var money: int = 0
 var active_jobs: Array[Job] = []
 var cargo_weight: float = 0.0
 
+var _saved_money: int = 0
+var _saved_jobs: Dictionary[Job, float] = {}
+
 
 func _ready() -> void:
 	TownManager.arrived.connect(_on_town_arrived)
+	DayManager.day_started.connect(_save_day_state.unbind(1))
+	DayManager.day_restarted.connect(_restore_day_state.unbind(1))
+	_save_day_state()
 
 
 func _process(delta: float) -> void:
@@ -98,6 +104,23 @@ func _fail(job: Job) -> void:
 	money = maxi(money - fine(job), 0)
 	_refresh_weight()
 	job_failed.emit(job)
+	changed.emit()
+
+
+func _save_day_state() -> void:
+	_saved_money = money
+	_saved_jobs.clear()
+	for job in active_jobs:
+		_saved_jobs[job] = job.time_left
+
+
+func _restore_day_state() -> void:
+	money = _saved_money
+	active_jobs.clear()
+	for job in _saved_jobs:
+		job.time_left = _saved_jobs[job]
+		active_jobs.append(job)
+	_refresh_weight()
 	changed.emit()
 
 

@@ -32,8 +32,12 @@ const PX_TO_KM: float = 0.12 / 3600.0
 var world_seed: int = 0
 var towns: Array[Town] = []
 var current_town: Town
+var train_x: float = 0.0
 
 var _names: Array[String] = []
+var _saved_train_x: float = 0.0
+var _saved_current_town: Town
+var _saved_towns: Dictionary[Town, Dictionary] = {}
 var _rng := RandomNumberGenerator.new()
 
 
@@ -46,6 +50,9 @@ func _ready() -> void:
 		var swap: String = _names[i]
 		_names[i] = _names[j]
 		_names[j] = swap
+	DayManager.day_started.connect(_save_day_state.unbind(1))
+	DayManager.day_restarted.connect(_restore_day_state.unbind(1))
+	_save_day_state()
 
 
 func get_town(index: int) -> Town:
@@ -84,6 +91,7 @@ func towns_between(left: float, right: float) -> Array[Town]:
 
 
 func update_train(x: float, speed: float) -> void:
+	train_x = x
 	if current_town:
 		if absf(x - current_town.position_x) > STOP_RANGE:
 			var left_town: Town = current_town
@@ -98,8 +106,49 @@ func update_train(x: float, speed: float) -> void:
 		arrived.emit(town)
 
 
+func leg_index(x: float) -> int:
+	var index: int = 0
+	while get_town(index + 1).position_x <= x:
+		index += 1
+	return index
+
+
+func leg_progress(x: float) -> float:
+	var index: int = leg_index(x)
+	var from_x: float = get_town(index).position_x
+	var to_x: float = get_town(index + 1).position_x
+	return clampf(inverse_lerp(from_x, to_x, x), 0.0, 1.0)
+
+
 func distance_km(from_x: float, to_x: float) -> float:
 	return (to_x - from_x) * PX_TO_KM
+
+
+func _save_day_state() -> void:
+	_saved_train_x = train_x
+	_saved_current_town = current_town
+	_saved_towns.clear()
+	for town in towns:
+		_saved_towns[town] = {
+			"jobs": town.jobs.duplicate(),
+			"stocked": town.stocked,
+			"gambled_day": town.gambled_day,
+		}
+
+
+func _restore_day_state() -> void:
+	train_x = _saved_train_x
+	current_town = _saved_current_town
+	for town in towns:
+		if _saved_towns.has(town):
+			var saved: Dictionary = _saved_towns[town]
+			town.jobs = saved["jobs"].duplicate()
+			town.stocked = saved["stocked"]
+			town.gambled_day = saved["gambled_day"]
+		else:
+			town.jobs.clear()
+			town.stocked = false
+			town.gambled_day = 0
 
 
 func _create_town() -> void:

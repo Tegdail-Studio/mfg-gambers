@@ -6,7 +6,5 @@ class_name DataContainer
 var test_var: Vector2
 var other_var: String
 var penis: String
-var current_weather: Weather
+var current_weather: int
 var current_region: int
-var current_route: Array[City]
-var route_progress: int
